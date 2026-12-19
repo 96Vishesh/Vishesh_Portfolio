@@ -90,13 +90,13 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onFilterTe
         <header className="mb-16 md:mb-24 flex flex-col lg:flex-row justify-between items-start lg:items-end gap-10 lg:gap-16">
           <h2
             ref={trackTitleRef}
-            className="display-text font-normal text-[clamp(3rem,7vw,6.8rem)] leading-[0.95] tracking-[-0.03em] text-[#EFF2FB] cursor-default shrink-0"
+            className="display-text font-normal text-[clamp(2.55rem,7vw,6.8rem)] leading-[0.95] tracking-[-0.03em] text-[#EFF2FB] cursor-default shrink-0"
           >
             Track{' '}
             <em className="serif-accent block">record.</em>
           </h2>
 
-          <div className="grid grid-cols-2 gap-x-8 sm:gap-x-14 gap-y-6 w-full lg:w-auto">
+          <div className="grid grid-cols-2 gap-x-5 sm:gap-x-14 gap-y-6 w-full lg:w-auto">
             {[
               { label: 'Current Role', value: 'Relu Consultancy' },
               { label: 'Graduate Study', value: 'MCA · SRM Univ' },
@@ -105,7 +105,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onFilterTe
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="border-t border-[#EFF2FB]/20 pt-3"
+                className="border-t border-[#EFF2FB]/20 pt-3 min-w-0"
               >
                 <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#EFF2FB]/45 mb-1">
                   {stat.label}

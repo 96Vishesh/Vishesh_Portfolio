@@ -75,7 +75,40 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      {/* Fixed Top-Left Circular Portrait Badge */}
+      {/* Mobile Top Header Bar (< 768px) */}
+      <div className="md:hidden fixed top-0 inset-x-0 z-90 px-4 py-3 bg-[#0B0D13]/85 backdrop-blur-xl border-b border-[var(--line)] flex items-center justify-between gap-3">
+        <a href="#top" className="flex items-center gap-2.5 min-w-0">
+          <img
+            src={profile.avatarUrl}
+            alt={profile.name}
+            className="w-8 h-8 rounded-full object-cover border border-[var(--line-solid)] shrink-0"
+          />
+          <span className="font-display font-medium text-sm text-[var(--fg)] truncate">
+            {profile.shortName}
+          </span>
+        </a>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenCommandPalette}
+            aria-label="Open quick navigation"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[var(--line-solid)] bg-[#141824] text-[var(--fg)] cursor-pointer"
+          >
+            <Command className="w-4 h-4" />
+          </button>
+          <a
+            href={RESUME_PDF_URL}
+            download={RESUME_PDF_FILENAME}
+            className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-[var(--line-solid)] bg-[#141824] text-xs font-medium text-[var(--fg)]"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Resume</span>
+          </a>
+        </div>
+      </div>
+
+      {/* Fixed Top-Left Circular Portrait Badge (Desktop) */}
       <a
         href="#top"
         aria-label="Scroll to top"

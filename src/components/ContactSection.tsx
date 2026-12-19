@@ -35,8 +35,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   return (
     <footer
       id="contact"
+      className="pt-16 pb-28 md:pb-12"
       style={{
-        padding: 'calc(var(--section-pad) * 0.65) 0 3rem 0',
         background: 'var(--bg-alt)',
         color: 'var(--fg)',
         textAlign: 'center',

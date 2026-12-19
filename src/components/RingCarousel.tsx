@@ -27,6 +27,7 @@ export const RingCarousel: React.FC<RingCarouselProps> = ({ onSelectProject }) =
   const [dragging, setDragging] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [isSmallPhone, setIsSmallPhone] = useState(false);
   const [isCompact, setIsCompact] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
@@ -49,6 +50,7 @@ export const RingCarousel: React.FC<RingCarouselProps> = ({ onSelectProject }) =
 
   useEffect(() => {
     const onResize = () => {
+      setIsSmallPhone(window.innerWidth <= 420);
       setIsMobile(window.innerWidth <= 768);
       setIsCompact(window.innerWidth <= 1500 && window.innerWidth > 768);
     };
@@ -81,7 +83,7 @@ export const RingCarousel: React.FC<RingCarouselProps> = ({ onSelectProject }) =
 
   const count = RING_ITEMS.length;
   const radius = Math.round((304 / 2 + 22) / Math.tan(Math.PI / count));
-  const scale = !isMobile && isCompact ? 0.85 : isMobile ? 0.72 : 1;
+  const scale = isSmallPhone ? 0.68 : isMobile ? 0.78 : isCompact ? 0.85 : 1;
 
   const startDrag = (clientX: number) => {
     dragRef.current = {

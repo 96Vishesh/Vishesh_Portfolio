@@ -95,14 +95,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   const renderShowcaseVisual = (project: ProjectItem) => {
     if (project.slug === 'flowforge') {
       return (
-        <div className="relative w-full h-full">
+        <div className="relative w-full aspect-[4/3] sm:aspect-auto sm:h-full">
           <img
             src={heroWorkspaceImg}
             alt={project.title}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#101219]/80 via-transparent to-transparent p-6 flex items-end justify-between text-[#EFF2FB]">
-            <span className="font-mono text-xs uppercase tracking-wider px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#101219]/85 via-transparent to-transparent p-4 sm:p-6 flex items-end justify-between text-[#EFF2FB]">
+            <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md">
               Python · Flask · Selenium · PostgreSQL
             </span>
           </div>
@@ -112,14 +112,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
     if (project.slug === 'music-library') {
       return (
-        <div className="relative w-full h-full">
+        <div className="relative w-full aspect-[4/3] sm:aspect-auto sm:h-full">
           <img
             src={mobileInterfaceImg}
             alt={project.title}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#101219]/75 via-transparent to-transparent p-6 flex items-end justify-between text-[#EFF2FB]">
-            <span className="font-mono text-xs uppercase tracking-wider px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#101219]/80 via-transparent to-transparent p-4 sm:p-6 flex items-end justify-between text-[#EFF2FB]">
+            <span className="font-mono text-[10px] sm:text-xs uppercase tracking-wider px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md">
               Flutter · Dart · Mobile Audio
             </span>
           </div>
@@ -129,27 +129,27 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
     if (project.slug === 'shelf-sync') {
       return (
-        <div className="w-full h-full bg-[#141824] text-[#EFF2FB] p-7 sm:p-9 flex flex-col justify-between">
-          <div className="flex items-center justify-between font-mono text-xs text-[#EFF2FB]/50">
-            <span>SPRING BOOT · HIBERNATE / JPA</span>
-            <span className="text-emerald-400">ACID TRANSACTIONAL</span>
+        <div className="w-full min-h-[250px] sm:h-full bg-[#141824] text-[#EFF2FB] p-5 sm:p-8 flex flex-col justify-between gap-4">
+          <div className="flex items-center justify-between gap-2 font-mono text-[11px] sm:text-xs text-[#EFF2FB]/50">
+            <span className="truncate">SPRING BOOT · JPA</span>
+            <span className="text-emerald-400 shrink-0">ACID SAFE</span>
           </div>
-          <div className="space-y-3 font-mono text-xs sm:text-sm">
+          <div className="space-y-2.5 font-mono text-xs">
             {[
-              { tier: '01 GATEWAY', detail: 'POST /api/v1/inventory/allocate' },
-              { tier: '02 SERVICE', detail: '@Transactional StockAllocationService' },
-              { tier: '03 POSTGRES', detail: 'FK-enforced warehouse_ledger lock' }
+              { tier: '01 API', detail: 'POST /api/v1/inventory/allocate' },
+              { tier: '02 SVC', detail: '@Transactional StockAllocationService' },
+              { tier: '03 DB', detail: 'FK-enforced warehouse_ledger lock' }
             ].map((row) => (
               <div
                 key={row.tier}
-                className="p-3.5 rounded-2xl bg-[#0B0D13]/75 border border-white/10 flex items-center justify-between gap-3"
+                className="p-3 rounded-xl bg-[#0B0D13]/75 border border-white/10 flex items-center justify-between gap-2.5"
               >
                 <span className="text-sky-400 shrink-0">{row.tier}</span>
                 <span className="text-[#EFF2FB]/85 truncate">{row.detail}</span>
               </div>
             ))}
           </div>
-          <div className="font-mono text-xs text-[#EFF2FB]/45">
+          <div className="font-mono text-[11px] text-[#EFF2FB]/45">
             5-tier enterprise inventory architecture
           </div>
         </div>
@@ -158,23 +158,23 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
     // CafeEase or fallback visual card
     return (
-      <div className="w-full h-full bg-[#151A28] text-[#EFF2FB] p-7 sm:p-9 flex flex-col justify-between">
-        <div className="flex items-center justify-between font-mono text-xs text-[#EFF2FB]/50">
-          <span>{project.category}</span>
-          <span className="text-sky-400">{project.architectureNodes.length} LAYERS</span>
+      <div className="w-full min-h-[250px] sm:h-full bg-[#151A28] text-[#EFF2FB] p-5 sm:p-8 flex flex-col justify-between gap-4">
+        <div className="flex items-center justify-between gap-2 font-mono text-[11px] sm:text-xs text-[#EFF2FB]/50">
+          <span className="truncate">{project.category}</span>
+          <span className="text-sky-400 shrink-0">{project.architectureNodes.length} LAYERS</span>
         </div>
-        <div className="grid grid-cols-2 gap-3 font-mono text-xs">
+        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-2.5 font-mono text-xs">
           {project.architectureNodes.slice(0, 4).map((node, i) => (
             <div
               key={node.id}
-              className="p-3.5 rounded-2xl bg-[#0B0D13]/75 border border-white/10 space-y-1"
+              className="p-3 rounded-xl bg-[#0B0D13]/75 border border-white/10 space-y-1 min-w-0"
             >
-              <span className="text-[10px] text-[#EFF2FB]/45">0{i + 1} · {node.type}</span>
+              <span className="text-[10px] text-[#EFF2FB]/45 block">0{i + 1} · {node.type}</span>
               <p className="text-[#EFF2FB] font-medium truncate">{node.label}</p>
             </div>
           ))}
         </div>
-        <div className="font-mono text-xs text-[#EFF2FB]/50">
+        <div className="font-mono text-[11px] text-[#EFF2FB]/50 truncate">
           {project.technologies.slice(0, 4).join(' · ')}
         </div>
       </div>
@@ -226,8 +226,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 <div className="product-img-wrap-media">
                   {renderShowcaseVisual(project)}
                 </div>
-                <span className="absolute top-4 right-4 w-11 h-11 rounded-full bg-[var(--fg)] text-[var(--bg)] flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 scale-75 group-hover:scale-100 transition-all duration-300">
-                  <ArrowUpRight className="w-5 h-5" />
+                <span className="absolute top-3.5 right-3.5 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[var(--fg)] text-[var(--bg)] flex items-center justify-center shadow-lg opacity-100 md:opacity-0 md:group-hover:opacity-100 scale-95 md:scale-75 md:group-hover:scale-100 transition-all duration-300">
+                  <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
                 </span>
               </div>
 
@@ -279,9 +279,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   }}
                   className="cs-row"
                 >
-                  <div className="pr-8">
+                  <div className="pr-8 min-w-0">
                     <h4 className="cs-title text-[var(--fg)]">{proj.title}</h4>
                     <p className="text-sm text-[var(--fg-muted)] mt-1">{proj.subtitle}</p>
+                    <p className="sm:hidden font-mono text-[11px] uppercase tracking-wider text-[var(--fg-muted)] mt-2">
+                      {proj.category} · {proj.technologies.slice(0, 3).join(', ')}
+                    </p>
                   </div>
 
                   <div className="text-right shrink-0 hidden sm:block pr-8">

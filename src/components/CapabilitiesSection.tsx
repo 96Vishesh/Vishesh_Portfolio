@@ -71,14 +71,14 @@ export const CapabilitiesSection: React.FC<CapabilitiesSectionProps> = ({ onFilt
 
               <div className="flex flex-wrap gap-2.5 pt-2">
                 {QUICK_TAGS.map((tag) => (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => onFilterTech(tag)}
-                    className="tag"
-                  >
-                    {tag}
-                  </button>
+                    <button
+                      key={tag}
+                      type="button"
+                      onClick={() => onFilterTech(tag)}
+                      className="tag min-h-[44px] inline-flex items-center text-sm sm:text-base"
+                    >
+                      {tag}
+                    </button>
                 ))}
               </div>
             </motion.div>
@@ -127,32 +127,38 @@ export const CapabilitiesSection: React.FC<CapabilitiesSectionProps> = ({ onFilt
                 <div className="svc-card__media">
                   <div className="svc-card__media-inner">
                     {card.visualType === 'image' ? (
-                      <img
-                        src={card.img}
-                        alt={card.title}
-                        className="w-full h-full object-cover"
-                      />
+                      <div className="relative w-full h-full">
+                        <img
+                          src={card.img}
+                          alt={card.title}
+                          className="w-full h-full object-cover"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="md:hidden absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0B0D13]/90 via-[#0B0D13]/45 to-transparent"
+                        />
+                      </div>
                     ) : (
-                      <div className="w-full h-full bg-[#0B0D13] p-6 sm:p-7 flex flex-col justify-between text-[#EFF2FB]">
+                      <div className="w-full h-full bg-[#0B0D13] p-5 sm:p-7 pb-28 md:pb-7 flex flex-col justify-between text-[#EFF2FB]">
                         <div className="flex items-center justify-between font-mono text-[11px] text-[#EFF2FB]/50">
                           <span>InventoryController.java</span>
                           <span className="text-[#34D399]">200 OK</span>
                         </div>
-                        <div className="space-y-2.5 font-mono text-xs text-[#EFF2FB]/85">
-                          <div className="p-3 rounded-xl bg-white/5 border border-white/10">
+                        <div className="space-y-2 font-mono text-[11px] sm:text-xs text-[#EFF2FB]/85">
+                          <div className="p-2.5 sm:p-3 rounded-xl bg-white/5 border border-white/10">
                             <span className="text-sky-400">@Transactional</span>
-                            <p className="mt-1">allocateStock(skuId, qty)</p>
+                            <p className="mt-0.5 truncate">allocateStock(skuId, qty)</p>
                           </div>
-                          <div className="p-3 rounded-xl bg-white/5 border border-white/10">
+                          <div className="p-2.5 sm:p-3 rounded-xl bg-white/5 border border-white/10">
                             <span className="text-emerald-400">POSTGRES</span>
-                            <p className="mt-1">SELECT FOR UPDATE → COMMIT</p>
+                            <p className="mt-0.5 truncate">SELECT FOR UPDATE → COMMIT</p>
                           </div>
-                          <div className="p-3 rounded-xl bg-white/5 border border-white/10">
+                          <div className="hidden md:block p-3 rounded-xl bg-white/5 border border-white/10">
                             <span className="text-amber-300">SPRING REST</span>
-                            <p className="mt-1">POST /api/v1/orders/dispatch</p>
+                            <p className="mt-0.5 truncate">POST /api/v1/orders/dispatch</p>
                           </div>
                         </div>
-                        <div className="text-[11px] font-mono text-[#EFF2FB]/40">
+                        <div className="hidden md:block text-[11px] font-mono text-[#EFF2FB]/40">
                           Spring Boot · Hibernate · SQL
                         </div>
                       </div>

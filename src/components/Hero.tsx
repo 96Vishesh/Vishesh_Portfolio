@@ -255,7 +255,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenContact }) => {
                         }
                       : undefined
                   }
-                  className="px-3.5 py-2 rounded-xl bg-[var(--surface-elevated)] text-[var(--fg)] border border-[var(--line-solid)] text-xs font-mono uppercase tracking-wider"
+                  className="min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl bg-[var(--surface-elevated)] text-[var(--fg)] border border-[var(--line-solid)] text-xs font-mono uppercase tracking-wider"
                 >
                   {card.label}
                 </a>

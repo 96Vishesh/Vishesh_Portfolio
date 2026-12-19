@@ -69,24 +69,24 @@ export function ProjectDetailModal({
             aria-modal="true"
           >
             {/* Header */}
-            <div className="flex items-start justify-between p-6 sm:p-8 border-b border-[var(--line)] bg-[var(--bg)]">
-              <div>
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--fg-muted)] mb-2">
+            <div className="flex items-start justify-between gap-3 p-5 sm:p-8 border-b border-[var(--line)] bg-[var(--bg)]">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--fg-muted)] mb-2">
                   <span>{project.category}</span>
                   <span>·</span>
                   <span className="text-emerald-400">{project.status}</span>
                 </div>
-                <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[var(--fg)]">
+                <h2 className="font-display text-xl sm:text-3xl font-medium tracking-[-0.02em] text-[var(--fg)] break-words">
                   {project.title}
                 </h2>
-                <p className="text-sm text-[var(--fg-muted)] mt-1">{project.subtitle}</p>
+                <p className="text-xs sm:text-sm text-[var(--fg-muted)] mt-1">{project.subtitle}</p>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className="w-9 h-9 rounded-full border border-[var(--line-solid)] bg-[var(--surface-card)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors flex items-center justify-center cursor-pointer"
+                  className="w-10 h-10 rounded-full border border-[var(--line-solid)] bg-[var(--surface-card)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors flex items-center justify-center cursor-pointer"
                   aria-label="Copy link"
                 >
                   <Copy className="w-4 h-4" />
@@ -94,7 +94,7 @@ export function ProjectDetailModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-9 h-9 rounded-full border border-[var(--line-solid)] bg-[var(--surface-card)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] hover:rotate-90 transition-all flex items-center justify-center cursor-pointer"
+                  className="w-10 h-10 rounded-full border border-[var(--line-solid)] bg-[var(--surface-card)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] hover:rotate-90 transition-all flex items-center justify-center cursor-pointer"
                   aria-label="Close modal"
                 >
                   <X className="w-4 h-4" />
@@ -126,7 +126,7 @@ export function ProjectDetailModal({
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6 text-sm bg-[var(--surface-card)]">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-8 space-y-6 text-sm bg-[var(--surface-card)]">
               {activeTab === 'overview' && (
                 <div className="space-y-6">
                   <div className="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--line)]">

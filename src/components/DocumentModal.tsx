@@ -83,8 +83,8 @@ export function DocumentModal({ document, onClose, onSelectProject }: DocumentMo
             role="dialog"
             aria-modal="true"
           >
-            <div className="flex items-start justify-between p-6 border-b border-[var(--line)] bg-[var(--bg)]">
-              <div className="flex items-start gap-3.5 min-w-0">
+            <div className="flex items-start justify-between gap-3 p-5 sm:p-6 border-b border-[var(--line)] bg-[var(--bg)]">
+              <div className="flex items-start gap-3 min-w-0">
                 <div className="p-2.5 rounded-xl bg-[var(--surface-card)] border border-[var(--line-solid)] shrink-0">
                   {getDocIcon(document.fileType)}
                 </div>
@@ -94,7 +94,7 @@ export function DocumentModal({ document, onClose, onSelectProject }: DocumentMo
                     <span>·</span>
                     <span>{document.fileType}</span>
                   </div>
-                  <h2 className="font-display font-medium text-xl text-[var(--fg)] truncate">
+                  <h2 className="font-display font-medium text-lg sm:text-xl text-[var(--fg)] truncate">
                     {document.title}
                   </h2>
                   <p className="text-xs text-[var(--fg-muted)] mt-1 max-w-2xl">
@@ -103,11 +103,11 @@ export function DocumentModal({ document, onClose, onSelectProject }: DocumentMo
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0 ml-3">
+              <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="w-9 h-9 rounded-full border border-[var(--line-solid)] bg-[var(--surface-card)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] flex items-center justify-center cursor-pointer"
+                  className="w-10 h-10 rounded-full border border-[var(--line-solid)] bg-[var(--surface-card)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] flex items-center justify-center cursor-pointer"
                   aria-label="Copy document content"
                 >
                   {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
@@ -115,7 +115,7 @@ export function DocumentModal({ document, onClose, onSelectProject }: DocumentMo
                 <button
                   type="button"
                   onClick={handleDownload}
-                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[var(--fg)] text-[var(--bg)] text-xs font-medium cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-10 px-3.5 sm:px-4 rounded-full bg-[var(--fg)] text-[var(--bg)] text-xs font-medium cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Download</span>
@@ -123,7 +123,7 @@ export function DocumentModal({ document, onClose, onSelectProject }: DocumentMo
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-9 h-9 rounded-full border border-[var(--line-solid)] bg-[var(--surface-card)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] hover:rotate-90 transition-all flex items-center justify-center cursor-pointer"
+                  className="w-10 h-10 rounded-full border border-[var(--line-solid)] bg-[var(--surface-card)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] hover:rotate-90 transition-all flex items-center justify-center cursor-pointer"
                   aria-label="Close modal"
                 >
                   <X className="w-4 h-4" />
@@ -131,7 +131,7 @@ export function DocumentModal({ document, onClose, onSelectProject }: DocumentMo
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-5 bg-[var(--bg)] text-[var(--fg)] font-mono text-xs">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 bg-[var(--bg)] text-[var(--fg)] font-mono text-xs">
               <div className="space-y-0.5">
                 {lines.map((line, idx) => (
                   <div key={idx} className="flex hover:bg-white/[0.04] py-0.5 px-2 rounded">
