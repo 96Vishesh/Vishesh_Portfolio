@@ -10,26 +10,29 @@ interface RingCarouselProps {
 
 const RING_ITEMS = [
   { type: 'image' as const, src: heroWorkspaceImg, title: 'FlowForge', subtitle: 'Python · Flask · Selenium', slug: 'flowforge' },
-  { type: 'card' as const, title: 'ShelfSync', subtitle: 'Spring Boot · PostgreSQL', metric: 'ACID Inventory Engine', bg: '#101219', accent: '#60A5FA', slug: 'shelf-sync' },
+  { type: 'card' as const, title: 'ShelfSync', subtitle: 'Spring Boot · PostgreSQL', metric: 'ACID Inventory Engine', bg: '#141824', accent: '#60A5FA', slug: 'shelf-sync' },
   { type: 'image' as const, src: mobileInterfaceImg, title: 'Music Library', subtitle: 'Flutter · Dart', slug: 'music-library' },
-  { type: 'card' as const, title: 'CafeEase', subtitle: 'Java · Spring Boot · MySQL', metric: 'Order State Lifecycle', bg: '#181B26', accent: '#34D399', slug: 'cafe-ease' },
-  { type: 'card' as const, title: 'TrackNinja', subtitle: 'Geospatial · AI Safety', metric: 'Risk Cluster Mapping', bg: '#121722', accent: '#FBBF24', slug: 'safewalk' },
-  { type: 'card' as const, title: 'PhishGuard', subtitle: 'ML · URL Lexical Analysis', metric: 'Threat Classification', bg: '#15131E', accent: '#F87171', slug: 'phishguard' },
-  { type: 'card' as const, title: 'ARtify', subtitle: 'OpenCV · WebRTC', metric: 'Facial Landmarks', bg: '#0E141C', accent: '#38BDF8', slug: 'artify' },
-  { type: 'card' as const, title: 'Relu Consultancy', subtitle: 'Flutter Developer', metric: 'Booking App & LLM Pipelines', bg: '#101219', accent: '#A78BFA', slug: 'flowforge' },
-  { type: 'card' as const, title: 'Agro Gradio', subtitle: 'Python · Gradio AI', metric: 'Crop Advisory Model', bg: '#121A17', accent: '#4ADE80', slug: 'agro-gradio' },
-  { type: 'card' as const, title: 'RecEngine', subtitle: 'Collaborative Filtering', metric: 'Product Discovery API', bg: '#161522', accent: '#FB923C', slug: 'ecommerce-recommendation' }
+  { type: 'card' as const, title: 'CafeEase', subtitle: 'Java · Spring Boot · MySQL', metric: 'Order State Lifecycle', bg: '#171C2A', accent: '#34D399', slug: 'cafe-ease' },
+  { type: 'card' as const, title: 'TrackNinja', subtitle: 'Geospatial · AI Safety', metric: 'Risk Cluster Mapping', bg: '#141926', accent: '#FBBF24', slug: 'safewalk' },
+  { type: 'card' as const, title: 'PhishGuard', subtitle: 'ML · URL Lexical Analysis', metric: 'Threat Classification', bg: '#181624', accent: '#F87171', slug: 'phishguard' },
+  { type: 'card' as const, title: 'ARtify', subtitle: 'OpenCV · WebRTC', metric: 'Facial Landmarks', bg: '#121924', accent: '#38BDF8', slug: 'artify' },
+  { type: 'card' as const, title: 'Relu Consultancy', subtitle: 'Flutter Developer', metric: 'Booking App & LLM Pipelines', bg: '#151926', accent: '#A78BFA', slug: 'flowforge' },
+  { type: 'card' as const, title: 'Agro Gradio', subtitle: 'Python · Gradio AI', metric: 'Crop Advisory Model', bg: '#131C1B', accent: '#4ADE80', slug: 'agro-gradio' },
+  { type: 'card' as const, title: 'RecEngine', subtitle: 'Collaborative Filtering', metric: 'Product Discovery API', bg: '#171726', accent: '#FB923C', slug: 'ecommerce-recommendation' }
 ];
 
 export const RingCarousel: React.FC<RingCarouselProps> = ({ onSelectProject }) => {
   const rotRef = useRef(0);
   const [rot, setRot] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [isCompact, setIsCompact] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
-  const velRef = useRef({ vel: -0.28 });
+  // Degrees per second (calm, frame-rate independent)
+  const velRef = useRef({ degPerSec: -5.5 });
+  const hoveredRef = useRef(false);
   const dragRef = useRef({
     active: false,
     startX: 0,
@@ -39,6 +42,10 @@ export const RingCarousel: React.FC<RingCarouselProps> = ({ onSelectProject }) =
     lastTime: 0,
     moved: 0
   });
+
+  useEffect(() => {
+    hoveredRef.current = hovered;
+  }, [hovered]);
 
   useEffect(() => {
     const onResize = () => {
@@ -53,12 +60,16 @@ export const RingCarousel: React.FC<RingCarouselProps> = ({ onSelectProject }) =
   useEffect(() => {
     if (shouldReduceMotion) return;
     let rafId: number;
-    const idleVel = -0.28;
+    let lastTs = performance.now();
 
-    const tick = () => {
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTs) / 1000, 0.05);
+      lastTs = now;
+
       if (!dragRef.current.active) {
-        velRef.current.vel += (idleVel - velRef.current.vel) * 0.025;
-        rotRef.current += velRef.current.vel;
+        const targetSpeed = hoveredRef.current ? -1.4 : -5.5;
+        velRef.current.degPerSec += (targetSpeed - velRef.current.degPerSec) * 0.04;
+        rotRef.current += velRef.current.degPerSec * dt;
         setRot(rotRef.current);
       }
       rafId = requestAnimationFrame(tick);
@@ -96,32 +107,36 @@ export const RingCarousel: React.FC<RingCarouselProps> = ({ onSelectProject }) =
     dragRef.current.lastTime = now;
     const dx = clientX - dragRef.current.startX;
     dragRef.current.moved = Math.max(dragRef.current.moved, Math.abs(dx));
-    rotRef.current = dragRef.current.startRot + dx * 0.28;
+    rotRef.current = dragRef.current.startRot + dx * 0.25;
     setRot(rotRef.current);
   };
 
   const endDrag = () => {
     if (!dragRef.current.active) return;
     dragRef.current.active = false;
-    velRef.current.vel = Math.max(-3.5, Math.min(3.5, dragRef.current.dragVel * 4.5));
+    velRef.current.degPerSec = Math.max(-90, Math.min(90, dragRef.current.dragVel * 65));
     setDragging(false);
   };
 
   return (
     <section
-      className="relative z-20 -mt-10 md:-mt-16 pb-16 overflow-hidden"
+      className="relative z-20 pt-2 pb-16 overflow-hidden"
       aria-label="Interactive project showcase ring"
     >
       <div
         className="ring-carousel"
         style={{ cursor: dragging ? 'grabbing' : 'grab' }}
+        onMouseEnter={() => setHovered(true)}
         onMouseDown={(e) => {
           e.preventDefault();
           startDrag(e.clientX);
         }}
         onMouseMove={(e) => moveDrag(e.clientX)}
         onMouseUp={endDrag}
-        onMouseLeave={endDrag}
+        onMouseLeave={() => {
+          setHovered(false);
+          endDrag();
+        }}
         onTouchStart={(e) => startDrag(e.touches[0].clientX)}
         onTouchMove={(e) => moveDrag(e.touches[0].clientX)}
         onTouchEnd={endDrag}
@@ -200,7 +215,7 @@ export const RingCarousel: React.FC<RingCarouselProps> = ({ onSelectProject }) =
       </div>
 
       <div className="ring-badge" aria-hidden="true">
-        <span>← Drag me →</span>
+        <span>← Drag to explore →</span>
       </div>
     </section>
   );

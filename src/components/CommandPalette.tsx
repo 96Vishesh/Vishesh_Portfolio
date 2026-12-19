@@ -216,7 +216,7 @@ export function CommandPalette({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-[2000] flex items-start justify-center pt-16 md:pt-28 px-4 bg-[#101219]/65 backdrop-blur-sm"
+          className="fixed inset-0 z-[2000] flex items-start justify-center pt-16 md:pt-28 px-4 bg-black/75 backdrop-blur-md"
           onClick={onClose}
         >
           <motion.div
@@ -224,13 +224,13 @@ export function CommandPalette({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -6 }}
             transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
-            className="w-full max-w-2xl bg-[var(--bg)] text-[var(--fg)] border border-[var(--line-solid)] rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[75vh]"
+            className="w-full max-w-2xl bg-[var(--surface-card)] text-[var(--fg)] border border-[var(--line-solid)] rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[75vh]"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
             aria-label="Quick command palette"
           >
-            <div className="flex items-center gap-3 px-5 py-4 border-b border-[var(--line)] bg-white">
+            <div className="flex items-center gap-3 px-5 py-4 border-b border-[var(--line)] bg-[var(--bg)]">
               <Search className="w-4 h-4 text-[var(--fg-muted)] shrink-0" />
               <input
                 ref={inputRef}
@@ -244,7 +244,7 @@ export function CommandPalette({
                 placeholder="Search case studies, architecture docs, or skills"
                 className="w-full bg-transparent text-sm text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:outline-none"
               />
-              <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 text-[11px] font-mono text-[var(--fg-muted)] bg-[var(--bg)] border border-[var(--line-solid)] rounded">
+              <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 text-[11px] font-mono text-[var(--fg-muted)] bg-[var(--surface-card)] border border-[var(--line-solid)] rounded">
                 ESC
               </kbd>
             </div>
@@ -266,13 +266,13 @@ export function CommandPalette({
                       className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl text-left transition-colors cursor-pointer ${
                         isSelected
                           ? 'bg-[var(--fg)] text-[var(--bg)]'
-                          : 'text-[var(--fg)] hover:bg-white'
+                          : 'text-[var(--fg)] hover:bg-[var(--surface-elevated)]'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div
                           className={`p-2 rounded-xl shrink-0 ${
-                            isSelected ? 'bg-white/15 text-[var(--bg)]' : 'bg-white border border-[var(--line)]'
+                            isSelected ? 'bg-black/15 text-[var(--bg)]' : 'bg-[var(--bg)] border border-[var(--line)]'
                           }`}
                         >
                           {item.icon}
@@ -300,7 +300,7 @@ export function CommandPalette({
               )}
             </div>
 
-            <div className="flex items-center justify-between px-5 py-3 border-t border-[var(--line)] bg-white text-[11px] text-[var(--fg-muted)] font-mono">
+            <div className="flex items-center justify-between px-5 py-3 border-t border-[var(--line)] bg-[var(--bg)] text-[11px] text-[var(--fg-muted)] font-mono">
               <div className="flex items-center gap-3">
                 <span>↑↓ Navigate</span>
                 <span>↵ Select</span>

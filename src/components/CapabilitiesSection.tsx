@@ -133,7 +133,7 @@ export const CapabilitiesSection: React.FC<CapabilitiesSectionProps> = ({ onFilt
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full bg-[#101219] p-6 sm:p-7 flex flex-col justify-between text-[#EFF2FB]">
+                      <div className="w-full h-full bg-[#0B0D13] p-6 sm:p-7 flex flex-col justify-between text-[#EFF2FB]">
                         <div className="flex items-center justify-between font-mono text-[11px] text-[#EFF2FB]/50">
                           <span>InventoryController.java</span>
                           <span className="text-[#34D399]">200 OK</span>

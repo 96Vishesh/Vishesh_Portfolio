@@ -21,7 +21,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenContact
 }) => {
   const [scrolled, setScrolled] = useState(false);
-  const [overDark, setOverDark] = useState(false);
   const [linkOffsets, setLinkOffsets] = useState<Record<number, { x: number; y: number }>>({});
   const [ctaHover, setCtaHover] = useState({ x: 0, y: 0, hovered: false });
 
@@ -31,15 +30,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 80);
-
-      // Detect if top floating pill or mobile CTA overlaps the dark section (#experience / #contact)
-      const darkEl = document.getElementById('experience');
-      if (darkEl) {
-        const rect = darkEl.getBoundingClientRect();
-        setOverDark(rect.top < 110 && rect.bottom > 40);
-      }
     };
-
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -99,11 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           type="button"
           onClick={onOpenCommandPalette}
           aria-label="Open quick navigation"
-          className={`inline-flex items-center gap-1.5 h-9 px-3 rounded-full border text-xs font-mono transition-colors cursor-pointer ${
-            overDark
-              ? 'border-[#eff2fb]/25 bg-[#101219]/80 text-[#eff2fb] hover:bg-[#eff2fb] hover:text-[#101219]'
-              : 'border-[var(--line-solid)] bg-white/80 backdrop-blur-md text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]'
-          }`}
+          className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full border border-[var(--line-solid)] bg-[#141824]/85 backdrop-blur-md text-xs font-mono text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors cursor-pointer"
         >
           <Command className="w-3 h-3" />
           <span>K</span>
@@ -112,11 +99,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <a
           href={RESUME_PDF_URL}
           download={RESUME_PDF_FILENAME}
-          className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border text-xs font-medium transition-colors ${
-            overDark
-              ? 'border-[#eff2fb]/25 bg-[#101219]/80 text-[#eff2fb] hover:bg-[#eff2fb] hover:text-[#101219]'
-              : 'border-[var(--line-solid)] bg-white/80 backdrop-blur-md text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]'
-          }`}
+          className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-[var(--line-solid)] bg-[#141824]/85 backdrop-blur-md text-xs font-medium text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors"
         >
           <Download className="w-3.5 h-3.5" />
           <span className="underline underline-offset-3">Resume</span>
@@ -128,8 +111,9 @@ export const Navbar: React.FC<NavbarProps> = ({
         aria-hidden="true"
         className="location-badge hidden lg:flex"
       >
-        <span className="leading-tight">
-          INDIA ·<br />
+        <span className="leading-[1.4]">
+          INDIA
+          <br />
           ENGINEER
         </span>
       </div>
@@ -140,13 +124,11 @@ export const Navbar: React.FC<NavbarProps> = ({
         aria-label="Primary"
         onMouseMove={scrolled ? handleCtaMove : undefined}
         onMouseLeave={scrolled ? handleCtaLeave : undefined}
-        className={`nav-pill ${scrolled ? 'nav-pill--cta' : ''} ${
-          scrolled && overDark ? 'nav-pill--cta--light' : ''
-        }`}
+        className={`nav-pill ${scrolled ? 'nav-pill--cta' : ''}`}
         style={{
           transform: scrolled
             ? `translateX(calc(-50% + ${ctaHover.x}px)) translateY(${ctaHover.y}px) scale(${
-                ctaHover.hovered ? 1.08 : 1
+                ctaHover.hovered ? 1.04 : 1
               })`
             : 'translateX(-50%)'
         }}
@@ -155,15 +137,24 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenContact}
-            className="flex items-center justify-center gap-2.5 w-full py-2 pr-5 pl-2 rounded-full cursor-pointer font-medium"
+            className="flex items-center justify-between gap-4 w-full cursor-pointer"
           >
-            <img
-              src={profile.avatarUrl}
-              alt={profile.shortName}
-              className="w-8 h-8 rounded-full object-cover shrink-0"
-            />
-            <span>Let&apos;s work together</span>
-            <ArrowRight className="w-4 h-4" />
+            <span className="flex items-center gap-2.5 pl-1">
+              <img
+                src={profile.avatarUrl}
+                alt={profile.shortName}
+                className="w-7 h-7 rounded-lg object-cover shrink-0 border border-white/15"
+              />
+              <span className="flex items-center gap-2 text-xs font-medium text-[var(--fg)]">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                <span>{profile.shortName}</span>
+              </span>
+            </span>
+
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--fg)] text-[#0B0D13] text-xs font-semibold">
+              <span>Hire / Talk</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
           </button>
         ) : (
           NAV_ITEMS.map((item, idx) => {
@@ -202,7 +193,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button
           type="button"
           onClick={onOpenContact}
-          className={`mobile-cta ${overDark ? 'mobile-cta--light' : ''}`}
+          className="mobile-cta"
         >
           <img
             src={profile.avatarUrl}

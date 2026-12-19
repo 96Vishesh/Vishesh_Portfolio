@@ -55,7 +55,7 @@ export function ProjectDetailModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[2000] flex items-center justify-center p-4 md:p-6 bg-[#101219]/65 backdrop-blur-sm overflow-y-auto"
+          className="fixed inset-0 z-[2000] flex items-center justify-center p-4 md:p-6 bg-black/75 backdrop-blur-md overflow-y-auto"
           onClick={onClose}
         >
           <motion.div
@@ -63,18 +63,18 @@ export function ProjectDetailModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
-            className="w-full max-w-4xl bg-[var(--bg)] text-[var(--fg)] border border-[var(--line-solid)] rounded-3xl shadow-2xl overflow-hidden my-auto flex flex-col max-h-[90vh]"
+            className="w-full max-w-4xl bg-[var(--surface-card)] text-[var(--fg)] border border-[var(--line-solid)] rounded-3xl shadow-2xl overflow-hidden my-auto flex flex-col max-h-[90vh]"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
           >
             {/* Header */}
-            <div className="flex items-start justify-between p-6 sm:p-8 border-b border-[var(--line)] bg-white">
+            <div className="flex items-start justify-between p-6 sm:p-8 border-b border-[var(--line)] bg-[var(--bg)]">
               <div>
                 <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--fg-muted)] mb-2">
                   <span>{project.category}</span>
                   <span>·</span>
-                  <span>{project.status}</span>
+                  <span className="text-emerald-400">{project.status}</span>
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[var(--fg)]">
                   {project.title}
@@ -86,7 +86,7 @@ export function ProjectDetailModal({
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className="w-9 h-9 rounded-full border border-[var(--line-solid)] bg-[var(--bg)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors flex items-center justify-center cursor-pointer"
+                  className="w-9 h-9 rounded-full border border-[var(--line-solid)] bg-[var(--surface-card)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors flex items-center justify-center cursor-pointer"
                   aria-label="Copy link"
                 >
                   <Copy className="w-4 h-4" />
@@ -94,7 +94,7 @@ export function ProjectDetailModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-9 h-9 rounded-full border border-[var(--line-solid)] bg-[var(--bg)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] hover:rotate-90 transition-all flex items-center justify-center cursor-pointer"
+                  className="w-9 h-9 rounded-full border border-[var(--line-solid)] bg-[var(--surface-card)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] hover:rotate-90 transition-all flex items-center justify-center cursor-pointer"
                   aria-label="Close modal"
                 >
                   <X className="w-4 h-4" />
@@ -103,7 +103,7 @@ export function ProjectDetailModal({
             </div>
 
             {/* Tabs */}
-            <div className="flex flex-wrap items-center gap-1.5 px-6 sm:px-8 py-3 border-b border-[var(--line)] bg-white/70 text-xs">
+            <div className="flex flex-wrap items-center gap-1.5 px-6 sm:px-8 py-3 border-b border-[var(--line)] bg-[var(--bg-alt)] text-xs">
               {[
                 { id: 'overview', label: 'Overview' },
                 { id: 'architecture', label: 'Architecture' },
@@ -126,24 +126,24 @@ export function ProjectDetailModal({
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6 text-sm">
+            <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6 text-sm bg-[var(--surface-card)]">
               {activeTab === 'overview' && (
                 <div className="space-y-6">
-                  <div className="p-5 rounded-2xl bg-white border border-[var(--line)]">
+                  <div className="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--line)]">
                     <p className="label mb-2">Summary</p>
                     <p className="text-base leading-relaxed text-[var(--fg)]">{project.summary}</p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-5 rounded-2xl bg-white border border-[var(--line)]">
-                      <div className="flex items-center gap-2 font-mono text-xs uppercase text-rose-600 mb-2">
+                    <div className="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--line)]">
+                      <div className="flex items-center gap-2 font-mono text-xs uppercase text-rose-400 mb-2">
                         <AlertTriangle className="w-4 h-4" />
                         <span>Problem</span>
                       </div>
                       <p className="text-sm text-[var(--fg-muted)] leading-relaxed">{project.problem}</p>
                     </div>
-                    <div className="p-5 rounded-2xl bg-white border border-[var(--line)]">
-                      <div className="flex items-center gap-2 font-mono text-xs uppercase text-emerald-700 mb-2">
+                    <div className="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--line)]">
+                      <div className="flex items-center gap-2 font-mono text-xs uppercase text-emerald-400 mb-2">
                         <CheckCircle2 className="w-4 h-4" />
                         <span>Solution</span>
                       </div>
@@ -151,8 +151,8 @@ export function ProjectDetailModal({
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-[#101219] text-[#EFF2FB]">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#EFF2FB]/55 mb-1">
+                  <div className="p-5 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--line-solid)] text-[var(--fg)]">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-sky-400 mb-1">
                       Role &amp; Ownership
                     </p>
                     <p className="text-sm leading-relaxed">{project.myRole}</p>
@@ -164,9 +164,9 @@ export function ProjectDetailModal({
                       {project.keyFeatures.map((feat, idx) => (
                         <div
                           key={idx}
-                          className="p-3.5 rounded-xl bg-white border border-[var(--line)] text-xs sm:text-sm text-[var(--fg)] flex items-start gap-2.5"
+                          className="p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--line)] text-xs sm:text-sm text-[var(--fg)] flex items-start gap-2.5"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--fg)] mt-1.5 shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-sky-400 mt-1.5 shrink-0" />
                           <span>{feat}</span>
                         </div>
                       ))}
@@ -184,7 +184,7 @@ export function ProjectDetailModal({
                             onFilterTech(tech);
                             onClose();
                           }}
-                          className="px-3.5 py-1.5 rounded-full border border-[var(--line-solid)] bg-white hover:bg-[var(--fg)] hover:text-[var(--bg)] font-mono text-xs transition-colors cursor-pointer"
+                          className="px-3.5 py-1.5 rounded-full border border-[var(--line-solid)] bg-[var(--bg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] font-mono text-xs transition-colors cursor-pointer"
                         >
                           {tech}
                         </button>
@@ -196,7 +196,7 @@ export function ProjectDetailModal({
 
               {activeTab === 'architecture' && (
                 <div className="space-y-6">
-                  <div className="p-5 rounded-2xl bg-white border border-[var(--line)]">
+                  <div className="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--line)]">
                     <p className="label mb-2">Architecture Overview</p>
                     <p className="text-sm text-[var(--fg-muted)] leading-relaxed">{project.architectureOverview}</p>
                   </div>
@@ -213,8 +213,8 @@ export function ProjectDetailModal({
                             onClick={() => setSelectedNode(node.id)}
                             className={`p-4 rounded-2xl border text-left transition-colors cursor-pointer ${
                               isSelected
-                                ? 'bg-[#101219] text-[#EFF2FB] border-[#101219]'
-                                : 'bg-white text-[var(--fg)] border-[var(--line)] hover:border-[var(--fg)]'
+                                ? 'bg-[var(--fg)] text-[var(--bg)] border-[var(--fg)]'
+                                : 'bg-[var(--bg)] text-[var(--fg)] border-[var(--line)] hover:border-[var(--line-solid)]'
                             }`}
                           >
                             <div className="flex items-center justify-between mb-1">
@@ -228,12 +228,12 @@ export function ProjectDetailModal({
                     </div>
 
                     {activeArchitectureNode && (
-                      <div className="p-5 rounded-2xl bg-white border border-[var(--line-solid)]">
+                      <div className="p-5 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--line-solid)]">
                         <p className="font-display font-medium text-base mb-1">{activeArchitectureNode.label}</p>
                         <p className="text-xs sm:text-sm text-[var(--fg-muted)] mb-2 leading-relaxed">
                           {activeArchitectureNode.description}
                         </p>
-                        <p className="font-mono text-xs text-[var(--fg)]">
+                        <p className="font-mono text-xs text-sky-400">
                           Stack: {activeArchitectureNode.technologies.join(', ')}
                         </p>
                       </div>
@@ -246,7 +246,7 @@ export function ProjectDetailModal({
                       {project.dataFlow.map((step, idx) => (
                         <div
                           key={idx}
-                          className="p-3 rounded-xl bg-white border border-[var(--line)] font-mono text-xs text-[var(--fg)]"
+                          className="p-3 rounded-xl bg-[var(--bg)] border border-[var(--line)] font-mono text-xs text-[var(--fg)]"
                         >
                           {step}
                         </div>
@@ -259,23 +259,23 @@ export function ProjectDetailModal({
               {activeTab === 'challenges' && (
                 <div className="space-y-4">
                   {project.challengesAndDecisions.map((item, idx) => (
-                    <div key={idx} className="p-5 rounded-2xl bg-white border border-[var(--line)] space-y-3">
+                    <div key={idx} className="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--line)] space-y-3">
                       <div>
-                        <p className="font-mono text-[11px] uppercase text-rose-600">Challenge</p>
+                        <p className="font-mono text-[11px] uppercase text-rose-400">Challenge</p>
                         <p className="text-sm font-medium text-[var(--fg)] mt-0.5">{item.challenge}</p>
                       </div>
                       <div>
-                        <p className="font-mono text-[11px] uppercase text-[var(--fg-muted)]">Decision</p>
+                        <p className="font-mono text-[11px] uppercase text-sky-400">Decision</p>
                         <p className="text-sm text-[var(--fg)] mt-0.5">{item.decision}</p>
                       </div>
                       <div className="pt-2 border-t border-[var(--line)]">
-                        <p className="font-mono text-[11px] uppercase text-emerald-700">Rationale</p>
+                        <p className="font-mono text-[11px] uppercase text-emerald-400">Rationale</p>
                         <p className="text-sm text-[var(--fg-muted)] mt-0.5">{item.rationale}</p>
                       </div>
                     </div>
                   ))}
 
-                  <div className="p-5 rounded-2xl bg-white border border-[var(--line)]">
+                  <div className="p-5 rounded-2xl bg-[var(--bg)] border border-[var(--line)]">
                     <p className="label mb-1">Testing &amp; Verification</p>
                     <p className="text-sm text-[var(--fg-muted)] leading-relaxed">{project.testingAndValidation}</p>
                   </div>
@@ -287,7 +287,7 @@ export function ProjectDetailModal({
                   <div>
                     <p className="label mb-3">Technical Documents</p>
                     {project.documentationSlugs.length === 0 ? (
-                      <p className="text-sm text-[var(--fg-muted)] p-4 rounded-2xl bg-white border border-[var(--line)]">
+                      <p className="text-sm text-[var(--fg-muted)] p-4 rounded-2xl bg-[var(--bg)] border border-[var(--line)]">
                         Additional architectural documents available on request.
                       </p>
                     ) : (
@@ -295,10 +295,10 @@ export function ProjectDetailModal({
                         {project.documentationSlugs.map((slug) => (
                           <div
                             key={slug}
-                            className="flex items-center justify-between p-4 rounded-2xl bg-white border border-[var(--line)]"
+                            className="flex items-center justify-between p-4 rounded-2xl bg-[var(--bg)] border border-[var(--line)]"
                           >
                             <div className="flex items-center gap-3">
-                              <FileText className="w-4 h-4 text-[var(--fg)]" />
+                              <FileText className="w-4 h-4 text-sky-400" />
                               <span className="font-mono text-xs font-medium text-[var(--fg)]">{slug}</span>
                             </div>
                             <button
@@ -317,7 +317,7 @@ export function ProjectDetailModal({
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between p-4 rounded-2xl bg-white border border-[var(--line)]">
+                  <div className="flex items-center justify-between p-4 rounded-2xl bg-[var(--bg)] border border-[var(--line)]">
                     <div className="flex items-center gap-3">
                       <Github className="w-4 h-4 text-[var(--fg)]" />
                       <div>
@@ -344,7 +344,7 @@ export function ProjectDetailModal({
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between px-6 sm:px-8 py-4 border-t border-[var(--line)] bg-white text-xs">
+            <div className="flex items-center justify-between px-6 sm:px-8 py-4 border-t border-[var(--line)] bg-[var(--bg)] text-xs">
               <span className="font-mono text-[var(--fg-muted)]">{project.title}</span>
               <button
                 type="button"

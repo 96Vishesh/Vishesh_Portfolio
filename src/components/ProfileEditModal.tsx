@@ -58,7 +58,7 @@ export function ProfileEditModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[2000] flex items-center justify-center p-4 bg-[#101219]/65 backdrop-blur-sm overflow-y-auto"
+          className="fixed inset-0 z-[2000] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md overflow-y-auto"
           onClick={onClose}
         >
           <motion.div
@@ -66,14 +66,14 @@ export function ProfileEditModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: 12 }}
             transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
-            className="w-full max-w-2xl bg-[var(--bg)] text-[var(--fg)] border border-[var(--line-solid)] rounded-3xl shadow-2xl overflow-hidden my-auto flex flex-col max-h-[88vh]"
+            className="w-full max-w-2xl bg-[var(--surface-card)] text-[var(--fg)] border border-[var(--line-solid)] rounded-3xl shadow-2xl overflow-hidden my-auto flex flex-col max-h-[88vh]"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
           >
-            <div className="flex items-center justify-between p-6 border-b border-[var(--line)] bg-white">
+            <div className="flex items-center justify-between p-6 border-b border-[var(--line)] bg-[var(--bg)]">
               <div className="flex items-center gap-2.5">
-                <Settings className="w-4 h-4 text-[var(--fg)]" />
+                <Settings className="w-4 h-4 text-sky-400" />
                 <div>
                   <h2 className="font-display text-base font-semibold text-[var(--fg)]">
                     Profile &amp; Session Settings
@@ -86,14 +86,14 @@ export function ProfileEditModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-9 h-9 rounded-full border border-[var(--line-solid)] bg-[var(--bg)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] hover:rotate-90 transition-all flex items-center justify-center cursor-pointer"
+                className="w-9 h-9 rounded-full border border-[var(--line-solid)] bg-[var(--surface-card)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] hover:rotate-90 transition-all flex items-center justify-center cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex items-center gap-1.5 px-6 py-3 border-b border-[var(--line)] bg-white/70 text-xs">
+            <div className="flex items-center gap-1.5 px-6 py-3 border-b border-[var(--line)] bg-[var(--bg-alt)] text-xs">
               {[
                 { id: 'edit', label: 'Live Editor' },
                 { id: 'instructions', label: 'Asset Guide' },
@@ -124,7 +124,7 @@ export function ProfileEditModal({
                         type="text"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[var(--line-solid)] text-[var(--fg)] focus:outline-none focus:border-[var(--fg)]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--line-solid)] text-[var(--fg)] focus:outline-none focus:border-[var(--fg)]"
                       />
                     </div>
                     <div>
@@ -133,7 +133,7 @@ export function ProfileEditModal({
                         type="text"
                         value={formData.shortName}
                         onChange={(e) => setFormData({ ...formData, shortName: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[var(--line-solid)] text-[var(--fg)] focus:outline-none focus:border-[var(--fg)]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--line-solid)] text-[var(--fg)] focus:outline-none focus:border-[var(--fg)]"
                       />
                     </div>
                   </div>
@@ -144,7 +144,7 @@ export function ProfileEditModal({
                       type="text"
                       value={formData.role}
                       onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[var(--line-solid)] text-[var(--fg)] focus:outline-none focus:border-[var(--fg)]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--line-solid)] text-[var(--fg)] focus:outline-none focus:border-[var(--fg)]"
                     />
                   </div>
 
@@ -155,7 +155,7 @@ export function ProfileEditModal({
                         type="email"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[var(--line-solid)] text-[var(--fg)] focus:outline-none focus:border-[var(--fg)]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--line-solid)] text-[var(--fg)] focus:outline-none focus:border-[var(--fg)]"
                       />
                     </div>
                     <div>
@@ -164,7 +164,7 @@ export function ProfileEditModal({
                         type="text"
                         value={formData.opportunityNote}
                         onChange={(e) => setFormData({ ...formData, opportunityNote: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[var(--line-solid)] text-[var(--fg)] focus:outline-none focus:border-[var(--fg)]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--line-solid)] text-[var(--fg)] focus:outline-none focus:border-[var(--fg)]"
                       />
                     </div>
                   </div>
@@ -176,7 +176,7 @@ export function ProfileEditModal({
                         type="text"
                         value={formData.github}
                         onChange={(e) => setFormData({ ...formData, github: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[var(--line-solid)] text-[var(--fg)] focus:outline-none focus:border-[var(--fg)]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--line-solid)] text-[var(--fg)] focus:outline-none focus:border-[var(--fg)]"
                       />
                     </div>
                     <div>
@@ -185,7 +185,7 @@ export function ProfileEditModal({
                         type="text"
                         value={formData.linkedin}
                         onChange={(e) => setFormData({ ...formData, linkedin: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[var(--line-solid)] text-[var(--fg)] focus:outline-none focus:border-[var(--fg)]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg)] border border-[var(--line-solid)] text-[var(--fg)] focus:outline-none focus:border-[var(--fg)]"
                       />
                     </div>
                   </div>
@@ -194,7 +194,7 @@ export function ProfileEditModal({
                     <button
                       type="button"
                       onClick={onClose}
-                      className="px-4 py-2 rounded-full border border-[var(--line-solid)] bg-white text-[var(--fg)] cursor-pointer"
+                      className="px-4 py-2 rounded-full border border-[var(--line-solid)] bg-[var(--bg)] text-[var(--fg)] cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -211,9 +211,9 @@ export function ProfileEditModal({
 
               {activeTab === 'instructions' && (
                 <div className="space-y-4 leading-relaxed text-[var(--fg-muted)]">
-                  <div className="p-4 rounded-2xl bg-white border border-[var(--line)] space-y-2">
+                  <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--line)] space-y-2">
                     <h3 className="font-semibold text-[var(--fg)] flex items-center gap-1.5 text-sm">
-                      <Upload className="w-4 h-4" />
+                      <Upload className="w-4 h-4 text-sky-400" />
                       <span>Updating Resume PDF</span>
                     </h3>
                     <p>
@@ -221,9 +221,9 @@ export function ProfileEditModal({
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-white border border-[var(--line)] space-y-2">
+                  <div className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--line)] space-y-2">
                     <h3 className="font-semibold text-[var(--fg)] flex items-center gap-1.5 text-sm">
-                      <FileText className="w-4 h-4" />
+                      <FileText className="w-4 h-4 text-sky-400" />
                       <span>Adding Projects &amp; Topology</span>
                     </h3>
                     <p>
@@ -242,11 +242,11 @@ export function ProfileEditModal({
                       onClick={handleCopyJson}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--fg)] text-[var(--bg)] font-mono cursor-pointer"
                     >
-                      {copiedJson ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copiedJson ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copiedJson ? 'Copied' : 'Copy JSON'}</span>
                     </button>
                   </div>
-                  <pre className="p-4 rounded-2xl bg-[#101219] text-[#EFF2FB] text-[11px] font-mono max-h-72 overflow-y-auto">
+                  <pre className="p-4 rounded-2xl bg-[var(--bg)] border border-[var(--line)] text-[var(--fg)] text-[11px] font-mono max-h-72 overflow-y-auto">
                     {JSON.stringify(formData, null, 2)}
                   </pre>
                 </div>

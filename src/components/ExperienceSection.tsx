@@ -79,8 +79,9 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onFilterTe
     <section
       id="experience"
       style={{
-        background: 'var(--fg)',
-        color: 'var(--bg)',
+        background: 'var(--bg-alt)',
+        color: 'var(--fg)',
+        borderTop: '1px solid var(--line)',
         padding: 'var(--section-pad) 0 calc(var(--section-pad) * 0.5) 0'
       }}
     >
@@ -241,7 +242,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onFilterTe
                     }}
                     className={`px-4 py-2 rounded-full font-mono text-xs transition-colors cursor-pointer ${
                       active
-                        ? 'bg-[#EFF2FB] text-[#101219] font-medium'
+                        ? 'bg-[#EFF2FB] text-[#0B0D13] font-medium'
                         : 'border border-[#EFF2FB]/25 text-[#EFF2FB]/75 hover:border-[#EFF2FB]/60'
                     }`}
                   >
@@ -253,7 +254,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ onFilterTe
               <button
                 type="button"
                 onClick={handleSimulate}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-400 text-[#101219] font-mono text-xs font-semibold cursor-pointer hover:bg-sky-300 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-400 text-[#0B0D13] font-mono text-xs font-semibold cursor-pointer hover:bg-sky-300 transition-colors"
               >
                 {isSimulating ? (
                   <>

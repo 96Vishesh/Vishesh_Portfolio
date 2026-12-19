@@ -37,8 +37,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       id="contact"
       style={{
         padding: 'calc(var(--section-pad) * 0.65) 0 3rem 0',
-        background: 'var(--fg)',
-        color: 'var(--bg)',
+        background: 'var(--bg-alt)',
+        color: 'var(--fg)',
         textAlign: 'center',
         position: 'relative',
         overflow: 'hidden'
@@ -100,7 +100,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       {cursorTip && (
         <div
           aria-hidden="true"
-          className="fixed z-50 pointer-events-none px-4 py-1.5 rounded-full bg-[#EFF2FB] text-[#101219] font-mono text-[11px] uppercase tracking-wider -translate-x-1/2 shadow-lg hidden md:block"
+          className="fixed z-50 pointer-events-none px-4 py-1.5 rounded-full bg-[#EFF2FB] text-[#0B0D13] font-mono text-[11px] uppercase tracking-wider -translate-x-1/2 shadow-lg hidden md:block"
           style={{ left: cursorTip.x, top: cursorTip.y }}
         >
           Open Contact Sheet →

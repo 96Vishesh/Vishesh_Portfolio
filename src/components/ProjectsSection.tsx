@@ -129,7 +129,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
     if (project.slug === 'shelf-sync') {
       return (
-        <div className="w-full h-full bg-[#101219] text-[#EFF2FB] p-7 sm:p-9 flex flex-col justify-between">
+        <div className="w-full h-full bg-[#141824] text-[#EFF2FB] p-7 sm:p-9 flex flex-col justify-between">
           <div className="flex items-center justify-between font-mono text-xs text-[#EFF2FB]/50">
             <span>SPRING BOOT · HIBERNATE / JPA</span>
             <span className="text-emerald-400">ACID TRANSACTIONAL</span>
@@ -142,7 +142,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             ].map((row) => (
               <div
                 key={row.tier}
-                className="p-3.5 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-3"
+                className="p-3.5 rounded-2xl bg-[#0B0D13]/75 border border-white/10 flex items-center justify-between gap-3"
               >
                 <span className="text-sky-400 shrink-0">{row.tier}</span>
                 <span className="text-[#EFF2FB]/85 truncate">{row.detail}</span>
@@ -158,7 +158,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
     // CafeEase or fallback visual card
     return (
-      <div className="w-full h-full bg-[#151824] text-[#EFF2FB] p-7 sm:p-9 flex flex-col justify-between">
+      <div className="w-full h-full bg-[#151A28] text-[#EFF2FB] p-7 sm:p-9 flex flex-col justify-between">
         <div className="flex items-center justify-between font-mono text-xs text-[#EFF2FB]/50">
           <span>{project.category}</span>
           <span className="text-sky-400">{project.architectureNodes.length} LAYERS</span>
@@ -167,7 +167,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           {project.architectureNodes.slice(0, 4).map((node, i) => (
             <div
               key={node.id}
-              className="p-3.5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-1"
+              className="p-3.5 rounded-2xl bg-[#0B0D13]/75 border border-white/10 space-y-1"
             >
               <span className="text-[10px] text-[#EFF2FB]/45">0{i + 1} · {node.type}</span>
               <p className="text-[#EFF2FB] font-medium truncate">{node.label}</p>
@@ -226,7 +226,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 <div className="product-img-wrap-media">
                   {renderShowcaseVisual(project)}
                 </div>
-                <span className="absolute top-4 right-4 w-11 h-11 rounded-full bg-white text-[var(--fg)] flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 scale-75 group-hover:scale-100 transition-all duration-300">
+                <span className="absolute top-4 right-4 w-11 h-11 rounded-full bg-[var(--fg)] text-[var(--bg)] flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 scale-75 group-hover:scale-100 transition-all duration-300">
                   <ArrowUpRight className="w-5 h-5" />
                 </span>
               </div>
@@ -300,7 +300,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       {/* Cursor-following Floating Snap Preview */}
       <div ref={revealRef} className="hover-reveal hidden md:block" aria-hidden="true">
         {hoveredRow && (
-          <div className="w-full h-full p-6 flex flex-col justify-between bg-[#101219] text-[#EFF2FB]">
+          <div className="w-full h-full p-6 flex flex-col justify-between bg-[#1A2030] text-[#EFF2FB]">
             <div className="flex items-center justify-between font-mono text-[11px] text-[#EFF2FB]/55">
               <span>{hoveredRow.category}</span>
               <span className="text-emerald-400">{hoveredRow.status}</span>

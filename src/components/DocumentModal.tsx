@@ -50,11 +50,11 @@ export function DocumentModal({ document, onClose, onSelectProject }: DocumentMo
   const getDocIcon = (fileType: DocumentItem['fileType']) => {
     switch (fileType) {
       case 'SQL':
-        return <Database className="w-5 h-5 text-emerald-700" />;
+        return <Database className="w-5 h-5 text-emerald-400" />;
       case 'OpenAPI':
-        return <Code2 className="w-5 h-5 text-[var(--fg)]" />;
+        return <Code2 className="w-5 h-5 text-sky-400" />;
       case 'Markdown':
-        return <Layers className="w-5 h-5 text-[var(--fg)]" />;
+        return <Layers className="w-5 h-5 text-sky-400" />;
       default:
         return <FileText className="w-5 h-5 text-[var(--fg)]" />;
     }
@@ -70,7 +70,7 @@ export function DocumentModal({ document, onClose, onSelectProject }: DocumentMo
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[2000] flex items-center justify-center p-4 md:p-6 bg-[#101219]/65 backdrop-blur-sm overflow-y-auto"
+          className="fixed inset-0 z-[2000] flex items-center justify-center p-4 md:p-6 bg-black/75 backdrop-blur-md overflow-y-auto"
           onClick={onClose}
         >
           <motion.div
@@ -78,14 +78,14 @@ export function DocumentModal({ document, onClose, onSelectProject }: DocumentMo
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
-            className="w-full max-w-4xl bg-[var(--bg)] text-[var(--fg)] border border-[var(--line-solid)] rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+            className="w-full max-w-4xl bg-[var(--surface-card)] text-[var(--fg)] border border-[var(--line-solid)] rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
           >
-            <div className="flex items-start justify-between p-6 border-b border-[var(--line)] bg-white">
+            <div className="flex items-start justify-between p-6 border-b border-[var(--line)] bg-[var(--bg)]">
               <div className="flex items-start gap-3.5 min-w-0">
-                <div className="p-2.5 rounded-xl bg-[var(--bg)] border border-[var(--line-solid)] shrink-0">
+                <div className="p-2.5 rounded-xl bg-[var(--surface-card)] border border-[var(--line-solid)] shrink-0">
                   {getDocIcon(document.fileType)}
                 </div>
                 <div className="min-w-0">
@@ -107,10 +107,10 @@ export function DocumentModal({ document, onClose, onSelectProject }: DocumentMo
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="w-9 h-9 rounded-full border border-[var(--line-solid)] bg-[var(--bg)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] flex items-center justify-center cursor-pointer"
+                  className="w-9 h-9 rounded-full border border-[var(--line-solid)] bg-[var(--surface-card)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] flex items-center justify-center cursor-pointer"
                   aria-label="Copy document content"
                 >
-                  {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                  {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                 </button>
                 <button
                   type="button"
@@ -123,7 +123,7 @@ export function DocumentModal({ document, onClose, onSelectProject }: DocumentMo
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-9 h-9 rounded-full border border-[var(--line-solid)] bg-[var(--bg)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] hover:rotate-90 transition-all flex items-center justify-center cursor-pointer"
+                  className="w-9 h-9 rounded-full border border-[var(--line-solid)] bg-[var(--surface-card)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)] hover:rotate-90 transition-all flex items-center justify-center cursor-pointer"
                   aria-label="Close modal"
                 >
                   <X className="w-4 h-4" />
@@ -131,14 +131,14 @@ export function DocumentModal({ document, onClose, onSelectProject }: DocumentMo
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-5 bg-[#101219] text-[#EFF2FB] font-mono text-xs">
+            <div className="flex-1 overflow-y-auto p-5 bg-[var(--bg)] text-[var(--fg)] font-mono text-xs">
               <div className="space-y-0.5">
                 {lines.map((line, idx) => (
                   <div key={idx} className="flex hover:bg-white/[0.04] py-0.5 px-2 rounded">
-                    <span className="text-[#EFF2FB]/35 select-none w-10 text-right pr-4 shrink-0">
+                    <span className="text-[var(--fg-muted)] select-none w-10 text-right pr-4 shrink-0">
                       {idx + 1}
                     </span>
-                    <span className="text-[#EFF2FB]/90 whitespace-pre-wrap font-mono text-[11px] leading-relaxed break-words">
+                    <span className="text-[var(--fg)]/90 whitespace-pre-wrap font-mono text-[11px] leading-relaxed break-words">
                       {line}
                     </span>
                   </div>
@@ -146,7 +146,7 @@ export function DocumentModal({ document, onClose, onSelectProject }: DocumentMo
               </div>
             </div>
 
-            <div className="flex items-center justify-between px-6 py-3.5 border-t border-[var(--line)] bg-white text-xs text-[var(--fg-muted)] font-mono">
+            <div className="flex items-center justify-between px-6 py-3.5 border-t border-[var(--line)] bg-[var(--bg-alt)] text-xs text-[var(--fg-muted)] font-mono">
               <div className="flex items-center gap-3">
                 <span>{document.downloadFileName}</span>
                 <span>·</span>
