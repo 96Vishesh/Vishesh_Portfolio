@@ -1,155 +1,219 @@
-import React, { useState, useEffect } from 'react';
-import { Search, Moon, Sun, Menu, X, ArrowUpRight, Terminal } from 'lucide-react';
-import { ProfileData } from '../data/portfolioData';
+import React, { useState, useEffect, useRef } from 'react';
+import { Download, Command, ArrowRight } from 'lucide-react';
+import { ProfileData, RESUME_PDF_URL, RESUME_PDF_FILENAME } from '../data/portfolioData';
 
 interface NavbarProps {
   profile: ProfileData;
-  theme: 'dark' | 'light';
-  onToggleTheme: () => void;
   onOpenCommandPalette: () => void;
+  onOpenContact: () => void;
 }
 
-export function Navbar({
+const NAV_ITEMS = [
+  { label: 'Work', href: '#work' },
+  { label: 'Capabilities', href: '#capabilities' },
+  { label: 'Track Record', href: '#experience' },
+  { label: 'Contact', href: '#contact' }
+];
+
+export const Navbar: React.FC<NavbarProps> = ({
   profile,
-  theme,
-  onToggleTheme,
-  onOpenCommandPalette
-}: NavbarProps) {
+  onOpenCommandPalette,
+  onOpenContact
+}) => {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [overDark, setOverDark] = useState(false);
+  const [linkOffsets, setLinkOffsets] = useState<Record<number, { x: number; y: number }>>({});
+  const [ctaHover, setCtaHover] = useState({ x: 0, y: 0, hovered: false });
+
+  const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const ctaRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 80);
+
+      // Detect if top floating pill or mobile CTA overlaps the dark section (#experience / #contact)
+      const darkEl = document.getElementById('experience');
+      if (darkEl) {
+        const rect = darkEl.getBoundingClientRect();
+        setOverDark(rect.top < 110 && rect.bottom > 40);
+      }
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { label: 'About', href: '#about' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Architecture', href: '#architecture' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Docs', href: '#documentation' },
-    { label: 'Resume', href: '#resume' },
-  ];
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        onOpenCommandPalette();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onOpenCommandPalette]);
+
+  const handleLinkMove = (idx: number, e: React.MouseEvent<HTMLAnchorElement>) => {
+    const el = linkRefs.current[idx];
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.28;
+    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.28;
+    setLinkOffsets((prev) => ({ ...prev, [idx]: { x: dx, y: dy } }));
+  };
+
+  const handleLinkLeave = (idx: number) => {
+    setLinkOffsets((prev) => ({ ...prev, [idx]: { x: 0, y: 0 } }));
+  };
+
+  const handleCtaMove = (e: React.MouseEvent<HTMLElement>) => {
+    const el = ctaRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
+    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.16;
+    setCtaHover({ x: dx, y: dy, hovered: true });
+  };
+
+  const handleCtaLeave = () => {
+    setCtaHover({ x: 0, y: 0, hovered: false });
+  };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#0B0D10]/85 backdrop-blur-md border-b border-white/10 shadow-lg py-3'
-          : 'bg-transparent py-5 border-b border-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Strictly compliant 3-Zone Top Bar Contract */}
-        <div className="flex items-center justify-between gap-8">
-          
-          {/* Zone 1: Single text element wordmark */}
-          <a
-            href="#home"
-            className="flex items-center gap-2 group whitespace-nowrap shrink-0 focus:outline-none"
-            aria-label="Home"
-          >
-            <span className="font-mono text-base font-bold tracking-tight text-[#F5F5F2] group-hover:text-[#FF6B35] transition-colors">
-              {profile.monogram}
-            </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B35]"></span>
-            <span className="text-sm font-semibold tracking-tight text-[#F5F5F2] hidden sm:inline">
-              {profile.shortName}
-            </span>
-          </a>
+    <>
+      {/* Fixed Top-Left Circular Portrait Badge */}
+      <a
+        href="#top"
+        aria-label="Scroll to top"
+        className="avatar-fixed hidden md:block"
+      >
+        <img src={profile.avatarUrl} alt={profile.name} />
+      </a>
 
-          {/* Zone 2: Concise single-line text navigation links */}
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="hover:text-[#F5F5F2] hover:underline underline-offset-4 decoration-[#FF6B35] transition-colors whitespace-nowrap shrink-0"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
+      {/* Fixed Top-Right Quick Actions (⌘K + Resume) */}
+      <div className="fixed top-8 right-8 z-90 hidden md:flex items-center gap-3">
+        <button
+          type="button"
+          onClick={onOpenCommandPalette}
+          aria-label="Open quick navigation"
+          className={`inline-flex items-center gap-1.5 h-9 px-3 rounded-full border text-xs font-mono transition-colors cursor-pointer ${
+            overDark
+              ? 'border-[#eff2fb]/25 bg-[#101219]/80 text-[#eff2fb] hover:bg-[#eff2fb] hover:text-[#101219]'
+              : 'border-[var(--line-solid)] bg-white/80 backdrop-blur-md text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]'
+          }`}
+        >
+          <Command className="w-3 h-3" />
+          <span>K</span>
+        </button>
 
-          {/* Zone 3: Interactive tools & 1 primary action */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            {/* Command Palette Trigger */}
-            <button
-              onClick={onOpenCommandPalette}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-300 hover:text-white transition-colors"
-              title="Open Command Palette (Ctrl+K or ⌘K)"
-              aria-label="Open command palette"
-            >
-              <Search className="w-3.5 h-3.5 text-[#FF6B35]" />
-              <span className="hidden lg:inline text-slate-400">Search</span>
-              <kbd className="hidden sm:inline-flex text-[10px] font-mono text-slate-400 bg-white/10 px-1 rounded">
-                ⌘K
-              </kbd>
-            </button>
-
-            {/* Theme Toggle */}
-            <button
-              onClick={onToggleTheme}
-              className="p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-colors"
-              title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} mode`}
-              aria-label="Toggle theme"
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-400" />
-              ) : (
-                <Moon className="w-4 h-4 text-indigo-400" />
-              )}
-            </button>
-
-            {/* 1 Primary Action */}
-            <a
-              href="#contact"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#FF6B35] hover:bg-[#FA571A] rounded-lg transition-colors whitespace-nowrap shrink-0 shadow-sm shadow-[#FF6B35]/20"
-            >
-              <span>Get In Touch</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-
-            {/* Mobile Hamburger Toggle */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-white"
-              aria-label="Toggle navigation menu"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-
-        </div>
-
-        {/* Mobile menu dropdown */}
-        {mobileMenuOpen && (
-          <div className="md:hidden mt-3 p-4 bg-[#13171E] border border-white/10 rounded-xl flex flex-col gap-3 shadow-2xl animate-in fade-in duration-150">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-medium text-slate-300 hover:text-[#FF6B35] py-1 transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-1.5 mt-2 py-2.5 text-xs font-semibold text-white bg-[#FF6B35] rounded-lg text-center"
-            >
-              <span>Get In Touch</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        )}
+        <a
+          href={RESUME_PDF_URL}
+          download={RESUME_PDF_FILENAME}
+          className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border text-xs font-medium transition-colors ${
+            overDark
+              ? 'border-[#eff2fb]/25 bg-[#101219]/80 text-[#eff2fb] hover:bg-[#eff2fb] hover:text-[#101219]'
+              : 'border-[var(--line-solid)] bg-white/80 backdrop-blur-md text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]'
+          }`}
+        >
+          <Download className="w-3.5 h-3.5" />
+          <span className="underline underline-offset-3">Resume</span>
+        </a>
       </div>
-    </header>
+
+      {/* Fixed Bottom-Left Rotating Location Stamp */}
+      <div
+        aria-hidden="true"
+        className="location-badge hidden lg:flex"
+      >
+        <span className="leading-tight">
+          INDIA ·<br />
+          ENGINEER
+        </span>
+      </div>
+
+      {/* Morphing Top-Center Floating Nav Pill (Desktop) */}
+      <nav
+        ref={scrolled ? (el) => { ctaRef.current = el; } : undefined}
+        aria-label="Primary"
+        onMouseMove={scrolled ? handleCtaMove : undefined}
+        onMouseLeave={scrolled ? handleCtaLeave : undefined}
+        className={`nav-pill ${scrolled ? 'nav-pill--cta' : ''} ${
+          scrolled && overDark ? 'nav-pill--cta--light' : ''
+        }`}
+        style={{
+          transform: scrolled
+            ? `translateX(calc(-50% + ${ctaHover.x}px)) translateY(${ctaHover.y}px) scale(${
+                ctaHover.hovered ? 1.08 : 1
+              })`
+            : 'translateX(-50%)'
+        }}
+      >
+        {scrolled ? (
+          <button
+            type="button"
+            onClick={onOpenContact}
+            className="flex items-center justify-center gap-2.5 w-full py-2 pr-5 pl-2 rounded-full cursor-pointer font-medium"
+          >
+            <img
+              src={profile.avatarUrl}
+              alt={profile.shortName}
+              className="w-8 h-8 rounded-full object-cover shrink-0"
+            />
+            <span>Let&apos;s work together</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        ) : (
+          NAV_ITEMS.map((item, idx) => {
+            const offset = linkOffsets[idx] ?? { x: 0, y: 0 };
+            return (
+              <a
+                key={item.href}
+                ref={(el) => {
+                  linkRefs.current[idx] = el;
+                }}
+                href={item.href}
+                onMouseMove={(e) => handleLinkMove(idx, e)}
+                onMouseLeave={() => handleLinkLeave(idx)}
+                onClick={
+                  item.href === '#contact'
+                    ? (e) => {
+                        e.preventDefault();
+                        onOpenContact();
+                      }
+                    : undefined
+                }
+                style={{
+                  transform: `translate(${offset.x}px, ${offset.y}px)`,
+                  transition: 'transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)'
+                }}
+              >
+                {item.label}
+              </a>
+            );
+          })
+        )}
+      </nav>
+
+      {/* Mobile Floating Bottom Action Pill */}
+      <div className="md:hidden">
+        <button
+          type="button"
+          onClick={onOpenContact}
+          className={`mobile-cta ${overDark ? 'mobile-cta--light' : ''}`}
+        >
+          <img
+            src={profile.avatarUrl}
+            alt={profile.shortName}
+            className="w-9 h-9 rounded-full object-cover shrink-0"
+          />
+          <span className="text-sm font-medium text-[var(--bg)]">
+            Let&apos;s work together →
+          </span>
+        </button>
+      </div>
+    </>
   );
-}
+};

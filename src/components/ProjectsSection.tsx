@@ -1,248 +1,329 @@
-import React, { useState } from 'react';
-import { Search, FolderGit2, ArrowUpRight, X, Filter, Sparkles, Layers, ShieldCheck, Smartphone, Cpu } from 'lucide-react';
+import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
+import { motion } from 'motion/react';
+import { ArrowUpRight, X } from 'lucide-react';
 import { PROJECTS_LIST, ProjectItem } from '../data/portfolioData';
+import heroWorkspaceImg from '../assets/images/hero_developer_workspace_1791638257221.jpg';
+import mobileInterfaceImg from '../assets/images/project_mobile_interface_1791638283780.jpg';
+import { useScatterText, EASE_OUT_EXPO } from './MotionPrimitives';
 
 interface ProjectsSectionProps {
   onSelectProject: (slug: string) => void;
   activeTechFilter: string | null;
   onClearTechFilter: () => void;
-  onSelectTech: (tech: string) => void;
 }
 
-const CATEGORIES = [
-  'All',
-  'Full-Stack Development',
-  'Backend Engineering',
-  'AI and Machine Learning',
-  'Mobile Applications'
-];
+const FLAGSHIP_SLUGS = ['flowforge', 'shelf-sync', 'music-library', 'cafe-ease'];
 
-export function ProjectsSection({
+export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   onSelectProject,
   activeTechFilter,
-  onClearTechFilter,
-  onSelectTech
-}: ProjectsSectionProps) {
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const [searchQuery, setSearchQuery] = useState('');
+  onClearTechFilter
+}) => {
+  const { ref: workHeadingRef } = useScatterText();
+  const { ref: indexHeadingRef } = useScatterText();
 
-  const filteredProjects = PROJECTS_LIST.filter((proj) => {
-    // Category filter
-    if (selectedCategory !== 'All' && proj.category !== selectedCategory) {
-      return false;
-    }
-    // Tech filter
-    if (activeTechFilter) {
-      const hasTech = proj.technologies.some(
-        (t) => t.toLowerCase() === activeTechFilter.toLowerCase()
-      );
-      if (!hasTech) return false;
-    }
-    // Search query
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      const matchTitle = proj.title.toLowerCase().includes(q);
-      const matchSubtitle = proj.subtitle.toLowerCase().includes(q);
-      const matchSummary = proj.summary.toLowerCase().includes(q);
-      const matchTech = proj.technologies.some((t) => t.toLowerCase().includes(q));
-      if (!matchTitle && !matchSubtitle && !matchSummary && !matchTech) {
-        return false;
-      }
-    }
-    return true;
-  });
+  // Floating cursor-following preview state for .cs-row (kova.me mR)
+  const revealRef = useRef<HTMLDivElement>(null);
+  const targetPos = useRef({ x: 0, y: 0 });
+  const currentPos = useRef({ x: 0, y: 0 });
+  const rafRef = useRef<number | null>(null);
+  const activeOnce = useRef(false);
+  const [hoveredRow, setHoveredRow] = useState<ProjectItem | null>(null);
 
-  return (
-    <section id="projects" className="py-20 md:py-28 border-t border-white/5 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="max-w-2xl">
-            <p className="text-xs font-mono uppercase tracking-widest text-[#FF6B35] mb-2">
-              03. Selected Software Projects
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#F5F5F2]">
-              Engineered for reliability, correctness, and scale.
-            </h2>
-            <p className="text-sm text-slate-400 mt-2">
-              Explore 9 full-stack applications, enterprise backend services, automation pipelines, and machine learning utilities.
-            </p>
-          </div>
+  const tickPos = useCallback(() => {
+    const el = revealRef.current;
+    if (!el) return;
+    currentPos.current.x += (targetPos.current.x - currentPos.current.x) * 0.20;
+    currentPos.current.y += (targetPos.current.y - currentPos.current.y) * 0.20;
+    el.style.left = `${currentPos.current.x}px`;
+    el.style.top = `${currentPos.current.y}px`;
+    rafRef.current = requestAnimationFrame(tickPos);
+  }, []);
 
-          {/* Search Box */}
-          <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search projects or stack..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#13171E] border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#FF6B35]/50 transition-colors"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const handleRowEnter = (proj: ProjectItem, e: React.MouseEvent<HTMLDivElement>) => {
+    if (window.matchMedia('(hover: none)').matches) return;
+    if (!activeOnce.current) {
+      currentPos.current = { x: e.clientX, y: e.clientY };
+      targetPos.current = { x: e.clientX, y: e.clientY };
+      activeOnce.current = true;
+      rafRef.current = requestAnimationFrame(tickPos);
+    }
+    setHoveredRow(proj);
+    const el = revealRef.current;
+    if (el) {
+      el.classList.add('active');
+      el.classList.remove('snapping');
+      void el.offsetWidth;
+      el.classList.add('snapping');
+    }
+  };
+
+  const handleRowMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    targetPos.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handleRowLeave = () => {
+    const el = revealRef.current;
+    if (el) el.classList.remove('active');
+  };
+
+  const filteredProjects = useMemo(() => {
+    if (!activeTechFilter) return PROJECTS_LIST;
+    return PROJECTS_LIST.filter((p) =>
+      p.technologies.some((t) => t.toLowerCase() === activeTechFilter.toLowerCase())
+    );
+  }, [activeTechFilter]);
+
+  const flagshipProjects = useMemo(() => {
+    if (activeTechFilter) return filteredProjects;
+    return FLAGSHIP_SLUGS.map((s) => PROJECTS_LIST.find((p) => p.slug === s)).filter(
+      (p): p is ProjectItem => Boolean(p)
+    );
+  }, [activeTechFilter, filteredProjects]);
+
+  const indexProjects = useMemo(() => {
+    if (activeTechFilter) return [];
+    return PROJECTS_LIST.filter((p) => !FLAGSHIP_SLUGS.includes(p.slug));
+  }, [activeTechFilter]);
+
+  const renderShowcaseVisual = (project: ProjectItem) => {
+    if (project.slug === 'flowforge') {
+      return (
+        <div className="relative w-full h-full">
+          <img
+            src={heroWorkspaceImg}
+            alt={project.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#101219]/80 via-transparent to-transparent p-6 flex items-end justify-between text-[#EFF2FB]">
+            <span className="font-mono text-xs uppercase tracking-wider px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md">
+              Python · Flask · Selenium · PostgreSQL
+            </span>
           </div>
         </div>
+      );
+    }
 
-        {/* Filter Bar: Category Tabs & Active Tech Badge */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-4 border-b border-white/5">
-          {/* Functional Category Filter Buttons */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#13171E] border border-white/10">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${
-                  selectedCategory === cat
-                    ? 'bg-[#FF6B35] text-white shadow-sm'
-                    : 'text-slate-400 hover:text-white hover:bg-white/5'
-                }`}
+    if (project.slug === 'music-library') {
+      return (
+        <div className="relative w-full h-full">
+          <img
+            src={mobileInterfaceImg}
+            alt={project.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#101219]/75 via-transparent to-transparent p-6 flex items-end justify-between text-[#EFF2FB]">
+            <span className="font-mono text-xs uppercase tracking-wider px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md">
+              Flutter · Dart · Mobile Audio
+            </span>
+          </div>
+        </div>
+      );
+    }
+
+    if (project.slug === 'shelf-sync') {
+      return (
+        <div className="w-full h-full bg-[#101219] text-[#EFF2FB] p-7 sm:p-9 flex flex-col justify-between">
+          <div className="flex items-center justify-between font-mono text-xs text-[#EFF2FB]/50">
+            <span>SPRING BOOT · HIBERNATE / JPA</span>
+            <span className="text-emerald-400">ACID TRANSACTIONAL</span>
+          </div>
+          <div className="space-y-3 font-mono text-xs sm:text-sm">
+            {[
+              { tier: '01 GATEWAY', detail: 'POST /api/v1/inventory/allocate' },
+              { tier: '02 SERVICE', detail: '@Transactional StockAllocationService' },
+              { tier: '03 POSTGRES', detail: 'FK-enforced warehouse_ledger lock' }
+            ].map((row) => (
+              <div
+                key={row.tier}
+                className="p-3.5 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-between gap-3"
               >
-                {cat}
-              </button>
+                <span className="text-sky-400 shrink-0">{row.tier}</span>
+                <span className="text-[#EFF2FB]/85 truncate">{row.detail}</span>
+              </div>
             ))}
           </div>
+          <div className="font-mono text-xs text-[#EFF2FB]/45">
+            5-tier enterprise inventory architecture
+          </div>
+        </div>
+      );
+    }
 
-          {/* Active Tech Indicator with clear action */}
-          {activeTechFilter && (
-            <div className="flex items-center gap-2 text-xs font-mono">
-              <span className="text-slate-400">Filtering by:</span>
-              <span className="text-[#FF6B35] font-semibold">{activeTechFilter}</span>
-              <button
-                onClick={onClearTechFilter}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] transition-colors"
-                title="Clear technology filter"
-              >
-                <span>Clear</span>
-                <X className="w-3 h-3" />
-              </button>
+    // CafeEase or fallback visual card
+    return (
+      <div className="w-full h-full bg-[#151824] text-[#EFF2FB] p-7 sm:p-9 flex flex-col justify-between">
+        <div className="flex items-center justify-between font-mono text-xs text-[#EFF2FB]/50">
+          <span>{project.category}</span>
+          <span className="text-sky-400">{project.architectureNodes.length} LAYERS</span>
+        </div>
+        <div className="grid grid-cols-2 gap-3 font-mono text-xs">
+          {project.architectureNodes.slice(0, 4).map((node, i) => (
+            <div
+              key={node.id}
+              className="p-3.5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-1"
+            >
+              <span className="text-[10px] text-[#EFF2FB]/45">0{i + 1} · {node.type}</span>
+              <p className="text-[#EFF2FB] font-medium truncate">{node.label}</p>
             </div>
+          ))}
+        </div>
+        <div className="font-mono text-xs text-[#EFF2FB]/50">
+          {project.technologies.slice(0, 4).join(' · ')}
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <section id="work" className="py-16 md:py-24">
+      <div className="container-main">
+        {/* Header + Filter Clear Pill */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+          <div>
+            <p className="label mb-3">Selected Work</p>
+            <h2
+              ref={workHeadingRef}
+              className="text-[clamp(2.5rem,5.5vw,5rem)] font-normal tracking-[-0.03em] leading-[0.95] text-[var(--fg)] cursor-default"
+            >
+              In-depth <em className="serif-accent">case studies.</em>
+            </h2>
+          </div>
+
+          {activeTechFilter && (
+            <button
+              type="button"
+              onClick={onClearTechFilter}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--fg)] text-[var(--bg)] font-mono text-xs uppercase tracking-wider self-start md:self-auto cursor-pointer"
+            >
+              <span>Filter: {activeTechFilter}</span>
+              <X className="w-3.5 h-3.5" />
+            </button>
           )}
         </div>
 
-        {/* Projects Grid */}
-        {filteredProjects.length === 0 ? (
-          <div className="p-16 text-center rounded-2xl bg-[#13171E]/50 border border-white/10 space-y-3">
-            <FolderGit2 className="w-8 h-8 text-slate-500 mx-auto" />
-            <p className="text-base font-semibold text-white">No projects found</p>
-            <p className="text-xs text-slate-400 max-w-sm mx-auto">
-              No software projects match the current search query or active filter. Try resetting your filters.
-            </p>
-            <button
-              onClick={() => {
-                setSelectedCategory('All');
-                setSearchQuery('');
-                onClearTechFilter();
-              }}
-              className="mt-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-medium text-white transition-colors"
+        {/* Staggered 2-Column Editorial Showcase (kova.me tR) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
+          {flagshipProjects.map((project, idx) => (
+            <motion.article
+              key={project.id}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.75, delay: (idx % 2) * 0.12, ease: EASE_OUT_EXPO }}
+              onClick={() => onSelectProject(project.slug)}
+              className={`product-card cursor-pointer group ${
+                idx % 2 === 1 ? 'md:mt-20' : ''
+              }`}
             >
-              Reset All Filters
-            </button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredProjects.map((project) => {
-              const isHeroCard = project.featured && (project.slug === 'shelf-sync' || project.slug === 'flowforge');
+              <div className="product-img-wrap relative">
+                <div className="product-img-wrap-media">
+                  {renderShowcaseVisual(project)}
+                </div>
+                <span className="absolute top-4 right-4 w-11 h-11 rounded-full bg-white text-[var(--fg)] flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 scale-75 group-hover:scale-100 transition-all duration-300">
+                  <ArrowUpRight className="w-5 h-5" />
+                </span>
+              </div>
 
-              return (
-                <div
-                  key={project.id}
-                  onClick={() => onSelectProject(project.slug)}
-                  className={`group relative rounded-2xl bg-[#13171E] border border-white/10 hover:border-white/25 transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer shadow-xl hover:shadow-2xl hover:-translate-y-1 ${
-                    isHeroCard ? 'md:col-span-2 lg:col-span-2' : ''
-                  }`}
+              <div className="px-1 space-y-1.5">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[var(--fg)]">
+                    {project.title}
+                  </h3>
+                  <span className="label shrink-0">{project.category}</span>
+                </div>
+                <p className="text-sm sm:text-base text-[var(--fg-muted)] line-clamp-2 leading-relaxed">
+                  {project.subtitle} — {project.summary}
+                </p>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+
+        {/* Full-Width Engineering Index with Cursor-Following Preview (kova.me mR) */}
+        {indexProjects.length > 0 && (
+          <div className="mt-24 md:mt-32">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <p className="label mb-3">Archive &amp; Experiments</p>
+                <h3
+                  ref={indexHeadingRef}
+                  className="text-[clamp(2rem,4vw,3.5rem)] font-normal tracking-[-0.03em] text-[var(--fg)] cursor-default"
                 >
-                  {/* Visual card banner / image preview if available */}
-                  {project.imageUrl && (
-                    <div className="h-48 sm:h-56 w-full overflow-hidden relative bg-[#0B0D10]">
-                      <img
-                        src={project.imageUrl}
-                        alt={project.title}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover filter brightness-90 contrast-105 group-hover:scale-105 transition-transform duration-700"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#13171E] via-[#13171E]/30 to-transparent" />
-                      <div className="absolute top-4 right-4 p-2 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 text-white group-hover:bg-[#FF6B35] group-hover:border-[#FF6B35] transition-all">
-                        <ArrowUpRight className="w-4 h-4" />
-                      </div>
-                    </div>
-                  )}
+                  More <em className="serif-accent">builds.</em>
+                </h3>
+              </div>
+              <p className="label">Hover a row to preview · Click to inspect</p>
+            </div>
 
-                  {/* Card Content Area */}
-                  <div className="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      {/* Clean unboxed metadata header */}
-                      <div className="flex items-center gap-2 text-xs text-slate-400 font-mono mb-2">
-                        <span className="text-[#FF6B35] font-semibold">{project.category}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{project.status}</span>
-                      </div>
+            <div className="cs-list" onMouseLeave={handleRowLeave}>
+              {indexProjects.map((proj) => (
+                <div
+                  key={proj.id}
+                  onMouseEnter={(e) => handleRowEnter(proj, e)}
+                  onMouseMove={handleRowMove}
+                  onClick={() => onSelectProject(proj.slug)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onSelectProject(proj.slug);
+                    }
+                  }}
+                  className="cs-row"
+                >
+                  <div className="pr-8">
+                    <h4 className="cs-title text-[var(--fg)]">{proj.title}</h4>
+                    <p className="text-sm text-[var(--fg-muted)] mt-1">{proj.subtitle}</p>
+                  </div>
 
-                      {/* Title & Subtitle */}
-                      <div className="flex items-start justify-between gap-4 mb-2">
-                        <h3 className="text-xl font-bold text-[#F5F5F2] group-hover:text-[#FF6B35] transition-colors">
-                          {project.title}
-                        </h3>
-                        {!project.imageUrl && (
-                          <div className="p-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-400 group-hover:text-white transition-colors shrink-0">
-                            <ArrowUpRight className="w-4 h-4" />
-                          </div>
-                        )}
-                      </div>
-
-                      <p className="text-xs font-medium text-slate-300 mb-3">
-                        {project.subtitle}
-                      </p>
-
-                      <p className="text-xs text-slate-400 leading-relaxed mb-6 line-clamp-3">
-                        {project.summary}
-                      </p>
-                    </div>
-
-                    {/* Tech tags and CTA */}
-                    <div className="pt-4 border-t border-white/5">
-                      <div className="flex flex-wrap gap-1.5 mb-3">
-                        {project.technologies.slice(0, 5).map((tech) => (
-                          <button
-                            key={tech}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onSelectTech(tech);
-                            }}
-                            className="px-2 py-0.5 rounded bg-black/40 hover:bg-[#FF6B35]/20 text-slate-300 hover:text-[#FF6B35] font-mono text-[11px] border border-white/5 transition-colors"
-                            title={`Filter by ${tech}`}
-                          >
-                            {tech}
-                          </button>
-                        ))}
-                        {project.technologies.length > 5 && (
-                          <span className="text-[11px] font-mono text-slate-500 self-center">
-                            +{project.technologies.length - 5}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex items-center justify-between text-xs text-slate-400 font-mono">
-                        <span className="group-hover:text-white transition-colors">
-                          Inspect System Design & Case Study →
-                        </span>
-                      </div>
-                    </div>
+                  <div className="text-right shrink-0 hidden sm:block pr-8">
+                    <p className="label">{proj.category}</p>
+                    <p className="font-mono text-xs text-[var(--fg-muted)] mt-1">
+                      {proj.technologies.slice(0, 3).join(' · ')}
+                    </p>
                   </div>
                 </div>
-              );
-            })}
+              ))}
+            </div>
           </div>
         )}
+      </div>
 
+      {/* Cursor-following Floating Snap Preview */}
+      <div ref={revealRef} className="hover-reveal hidden md:block" aria-hidden="true">
+        {hoveredRow && (
+          <div className="w-full h-full p-6 flex flex-col justify-between bg-[#101219] text-[#EFF2FB]">
+            <div className="flex items-center justify-between font-mono text-[11px] text-[#EFF2FB]/55">
+              <span>{hoveredRow.category}</span>
+              <span className="text-emerald-400">{hoveredRow.status}</span>
+            </div>
+            <div>
+              <p className="font-display text-2xl font-medium">{hoveredRow.title}</p>
+              <p className="text-xs text-[#EFF2FB]/70 mt-2 line-clamp-3 leading-relaxed">
+                {hoveredRow.summary}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {hoveredRow.technologies.slice(0, 4).map((t) => (
+                <span
+                  key={t}
+                  className="px-2 py-0.5 rounded-full bg-white/10 font-mono text-[10px] text-[#EFF2FB]"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
-}
+};

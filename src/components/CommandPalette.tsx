@@ -1,7 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, FolderGit2, FileText, Cpu, ExternalLink, Moon, Sun, Copy, ArrowRight, CornerDownLeft, Sparkles } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import {
+  Search,
+  FolderGit2,
+  FileText,
+  Cpu,
+  Copy,
+  ArrowRight,
+  CornerDownLeft,
+  Settings,
+  Mail
+} from 'lucide-react';
 import { PROJECTS_LIST, DOCUMENT_CATALOG, SKILL_CATEGORIES, ProfileData } from '../data/portfolioData';
 import { useToast } from './Toast';
+import { EASE_OUT_EXPO } from './MotionPrimitives';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -10,8 +22,7 @@ interface CommandPaletteProps {
   onSelectDocument: (slug: string) => void;
   onSelectSkill: (skillName: string) => void;
   profile: ProfileData;
-  theme: 'dark' | 'light';
-  onToggleTheme: () => void;
+  onOpenContact: () => void;
   onOpenProfileEditor: () => void;
 }
 
@@ -22,8 +33,7 @@ export function CommandPalette({
   onSelectDocument,
   onSelectSkill,
   profile,
-  theme,
-  onToggleTheme,
+  onOpenContact,
   onOpenProfileEditor
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
@@ -33,20 +43,16 @@ export function CommandPalette({
 
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
+      setTimeout(() => inputRef.current?.focus(), 40);
       setQuery('');
       setSelectedIndex(0);
     }
   }, [isOpen]);
 
   useEffect(() => {
+    if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        if (isOpen) onClose();
-        else onClose(); // parent handles toggle
-      }
-      if (e.key === 'Escape' && isOpen) {
+      if (e.key === 'Escape') {
         e.preventDefault();
         onClose();
       }
@@ -55,7 +61,6 @@ export function CommandPalette({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Aggregate searchable items
   interface SearchItem {
     id: string;
     type: 'section' | 'project' | 'document' | 'skill' | 'action';
@@ -65,168 +70,115 @@ export function CommandPalette({
     action: () => void;
   }
 
+  const jumpTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    onClose();
+  };
+
   const items: SearchItem[] = [
-    // Sections
     {
-      id: 'sec-home',
+      id: 'sec-top',
       type: 'section',
-      title: 'Go to Home / Hero',
-      subtitle: 'Overview and introduction',
-      icon: <ArrowRight className="w-4 h-4 text-[#FF6B35]" />,
-      action: () => {
-        window.location.hash = '#home';
-        onClose();
-      }
+      title: 'Jump to Hero',
+      subtitle: 'Overview & interactive portrait links',
+      icon: <ArrowRight className="w-4 h-4" />,
+      action: () => jumpTo('top')
     },
     {
-      id: 'sec-about',
+      id: 'sec-cap',
       type: 'section',
-      title: 'Go to About & Education',
-      subtitle: 'SRM University MCA, United University BCA, and engineering philosophy',
-      icon: <ArrowRight className="w-4 h-4 text-[#FF6B35]" />,
-      action: () => {
-        window.location.hash = '#about';
-        onClose();
-      }
+      title: 'Jump to Capabilities',
+      subtitle: 'Backend, Mobile, and AI Automation',
+      icon: <ArrowRight className="w-4 h-4" />,
+      action: () => jumpTo('capabilities')
     },
     {
-      id: 'sec-projects',
+      id: 'sec-work',
       type: 'section',
-      title: 'Go to Projects Gallery',
-      subtitle: 'Explore all 9 software engineering projects',
-      icon: <FolderGit2 className="w-4 h-4 text-[#FF6B35]" />,
-      action: () => {
-        window.location.hash = '#projects';
-        onClose();
-      }
+      title: 'Jump to Case Studies',
+      subtitle: 'Selected engineering work & builds index',
+      icon: <FolderGit2 className="w-4 h-4" />,
+      action: () => jumpTo('work')
     },
     {
-      id: 'sec-architecture',
+      id: 'sec-exp',
       type: 'section',
-      title: 'Interactive System Architecture Visualizer',
-      subtitle: 'Explore multi-tier backend and data-flow topology',
-      icon: <Cpu className="w-4 h-4 text-[#FF6B35]" />,
-      action: () => {
-        window.location.hash = '#architecture';
-        onClose();
-      }
+      title: 'Jump to Track Record',
+      subtitle: 'Relu Consultancy, education, topology & stack',
+      icon: <Cpu className="w-4 h-4" />,
+      action: () => jumpTo('experience')
     },
     {
-      id: 'sec-skills',
-      type: 'section',
-      title: 'Go to Technical Skills',
-      subtitle: 'Spring Boot, Python, Java, PostgreSQL, Angular, Docker',
-      icon: <Cpu className="w-4 h-4 text-[#FF6B35]" />,
+      id: 'act-contact',
+      type: 'action',
+      title: 'Open Contact Sheet',
+      subtitle: 'Send role inquiry or copy email',
+      icon: <Mail className="w-4 h-4" />,
       action: () => {
-        window.location.hash = '#skills';
         onClose();
+        onOpenContact();
       }
     },
-    {
-      id: 'sec-docs',
-      type: 'section',
-      title: 'Go to Engineering Documentation Hub',
-      subtitle: 'Searchable technical reports, schemas, and API specs',
-      icon: <FileText className="w-4 h-4 text-[#FF6B35]" />,
-      action: () => {
-        window.location.hash = '#documentation';
-        onClose();
-      }
-    },
-    {
-      id: 'sec-resume',
-      type: 'section',
-      title: 'View ATS Resume & Print Layout',
-      subtitle: 'Structured CV, education details, and export options',
-      icon: <FileText className="w-4 h-4 text-[#FF6B35]" />,
-      action: () => {
-        window.location.hash = '#resume';
-        onClose();
-      }
-    },
-    {
-      id: 'sec-contact',
-      type: 'section',
-      title: 'Go to Contact Form',
-      subtitle: 'Send a message or collaborate',
-      icon: <ArrowRight className="w-4 h-4 text-[#FF6B35]" />,
-      action: () => {
-        window.location.hash = '#contact';
-        onClose();
-      }
-    },
-    // Quick Actions
     {
       id: 'act-copy-email',
       type: 'action',
-      title: `Copy Email: ${profile.email}`,
-      subtitle: 'Copy email address to clipboard',
-      icon: <Copy className="w-4 h-4 text-emerald-400" />,
+      title: `Copy email (${profile.email})`,
+      subtitle: 'Copy contact address to clipboard',
+      icon: <Copy className="w-4 h-4" />,
       action: () => {
         navigator.clipboard.writeText(profile.email);
-        showToast({ type: 'success', title: 'Email Copied!', description: profile.email });
-        onClose();
-      }
-    },
-    {
-      id: 'act-theme',
-      type: 'action',
-      title: `Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`,
-      subtitle: 'Toggle theme appearance',
-      icon: theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-400" />,
-      action: () => {
-        onToggleTheme();
+        showToast({ type: 'success', title: 'Email copied', description: profile.email });
         onClose();
       }
     },
     {
       id: 'act-edit-profile',
       type: 'action',
-      title: 'Configure Profile & Educational Data',
-      subtitle: 'Update GPA, dates, or contact info in live session',
-      icon: <Sparkles className="w-4 h-4 text-[#FF6B35]" />,
+      title: 'Edit session profile data',
+      subtitle: 'Update bio, links, or export JSON',
+      icon: <Settings className="w-4 h-4" />,
       action: () => {
         onOpenProfileEditor();
         onClose();
       }
     },
-    // Projects
     ...PROJECTS_LIST.map((proj) => ({
       id: `proj-${proj.slug}`,
       type: 'project' as const,
       title: proj.title,
       subtitle: `${proj.category} · ${proj.technologies.slice(0, 3).join(', ')}`,
-      icon: <FolderGit2 className="w-4 h-4 text-[#FF6B35]" />,
+      icon: <FolderGit2 className="w-4 h-4" />,
       action: () => {
         onSelectProject(proj.slug);
         onClose();
       }
     })),
-    // Documents
     ...DOCUMENT_CATALOG.map((doc) => ({
       id: `doc-${doc.slug}`,
       type: 'document' as const,
       title: doc.title,
       subtitle: `${doc.category} · ${doc.fileType}`,
-      icon: <FileText className="w-4 h-4 text-sky-400" />,
+      icon: <FileText className="w-4 h-4" />,
       action: () => {
         onSelectDocument(doc.slug);
         onClose();
       }
     })),
-    // Key Skills
     ...SKILL_CATEGORIES.flatMap((cat) =>
-      cat.skills.map((skill) => ({
-        id: `skill-${skill.name}`,
-        type: 'skill' as const,
-        title: `Filter Projects by: ${skill.name}`,
-        subtitle: `${cat.title} · ${skill.levelDescription}`,
-        icon: <Cpu className="w-4 h-4 text-amber-400" />,
-        action: () => {
-          onSelectSkill(skill.name);
-          onClose();
-        }
-      }))
+      cat.skills
+        .filter((s) => s.relatedProjects.length > 0)
+        .map((skill) => ({
+          id: `skill-${skill.name}`,
+          type: 'skill' as const,
+          title: `Filter work by ${skill.name}`,
+          subtitle: `${cat.title} · ${skill.levelDescription}`,
+          icon: <Cpu className="w-4 h-4" />,
+          action: () => {
+            onSelectSkill(skill.name);
+            onClose();
+          }
+        }))
     )
   ];
 
@@ -241,6 +193,7 @@ export function CommandPalette({
   });
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (filteredItems.length === 0) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       setSelectedIndex((prev) => (prev + 1) % filteredItems.length);
@@ -255,89 +208,109 @@ export function CommandPalette({
     }
   };
 
-  if (!isOpen) return null;
-
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-16 md:pt-28 px-4 bg-black/75 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <div
-        className="w-full max-w-2xl bg-[#13171E] border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[75vh]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/10 bg-[#0B0D10]/50">
-          <Search className="w-5 h-5 text-slate-400 shrink-0" />
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setSelectedIndex(0);
-            }}
-            onKeyDown={handleKeyDown}
-            placeholder="Type a command, project, document, or skill..."
-            className="w-full bg-transparent text-sm text-[#F5F5F2] placeholder-slate-500 focus:outline-none"
-          />
-          <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 text-[11px] font-mono text-slate-400 bg-white/5 border border-white/10 rounded">
-            ESC
-          </kbd>
-        </div>
-
-        {/* Results List */}
-        <div className="flex-1 overflow-y-auto p-2 divide-y divide-white/5">
-          {filteredItems.length === 0 ? (
-            <div className="py-12 text-center text-slate-400 text-sm">
-              No matching commands or projects found for "{query}"
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          className="fixed inset-0 z-[2000] flex items-start justify-center pt-16 md:pt-28 px-4 bg-[#101219]/65 backdrop-blur-sm"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97, y: -8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.97, y: -6 }}
+            transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
+            className="w-full max-w-2xl bg-[var(--bg)] text-[var(--fg)] border border-[var(--line-solid)] rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[75vh]"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Quick command palette"
+          >
+            <div className="flex items-center gap-3 px-5 py-4 border-b border-[var(--line)] bg-white">
+              <Search className="w-4 h-4 text-[var(--fg-muted)] shrink-0" />
+              <input
+                ref={inputRef}
+                type="text"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setSelectedIndex(0);
+                }}
+                onKeyDown={handleKeyDown}
+                placeholder="Search case studies, architecture docs, or skills"
+                className="w-full bg-transparent text-sm text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:outline-none"
+              />
+              <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 text-[11px] font-mono text-[var(--fg-muted)] bg-[var(--bg)] border border-[var(--line-solid)] rounded">
+                ESC
+              </kbd>
             </div>
-          ) : (
-            filteredItems.map((item, idx) => {
-              const isSelected = idx === selectedIndex;
-              return (
-                <button
-                  key={item.id}
-                  onClick={item.action}
-                  onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-left transition-colors ${
-                    isSelected ? 'bg-white/10 text-white' : 'text-slate-300 hover:bg-white/5'
-                  }`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="p-1.5 rounded-md bg-white/5 shrink-0">
-                      {item.icon}
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium truncate text-[#F5F5F2]">
-                        {item.title}
-                      </p>
-                      <p className="text-xs text-slate-400 truncate mt-0.5">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                  </div>
-                  {isSelected && (
-                    <span className="flex items-center gap-1 text-[11px] font-mono text-[#FF6B35] shrink-0">
-                      Select <CornerDownLeft className="w-3 h-3" />
-                    </span>
-                  )}
-                </button>
-              );
-            })
-          )}
-        </div>
 
-        {/* Footer info */}
-        <div className="flex items-center justify-between px-4 py-2.5 border-t border-white/10 bg-[#0B0D10]/40 text-[11px] text-slate-500">
-          <div className="flex items-center gap-3">
-            <span>↑↓ Navigate</span>
-            <span>↵ Select</span>
-            <span>ESC Close</span>
-          </div>
-          <span className="font-mono">Vishesh Srivastava Portfolio</span>
-        </div>
-      </div>
-    </div>
+            <div className="flex-1 overflow-y-auto p-2 space-y-0.5">
+              {filteredItems.length === 0 ? (
+                <div className="py-12 text-center text-[var(--fg-muted)] text-sm">
+                  No matching commands or projects found.
+                </div>
+              ) : (
+                filteredItems.map((item, idx) => {
+                  const isSelected = idx === selectedIndex;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={item.action}
+                      onMouseEnter={() => setSelectedIndex(idx)}
+                      className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl text-left transition-colors cursor-pointer ${
+                        isSelected
+                          ? 'bg-[var(--fg)] text-[var(--bg)]'
+                          : 'text-[var(--fg)] hover:bg-white'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div
+                          className={`p-2 rounded-xl shrink-0 ${
+                            isSelected ? 'bg-white/15 text-[var(--bg)]' : 'bg-white border border-[var(--line)]'
+                          }`}
+                        >
+                          {item.icon}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium truncate">{item.title}</p>
+                          <p
+                            className={`text-xs truncate mt-0.5 ${
+                              isSelected ? 'text-[var(--bg)]/70' : 'text-[var(--fg-muted)]'
+                            }`}
+                          >
+                            {item.subtitle}
+                          </p>
+                        </div>
+                      </div>
+                      {isSelected && (
+                        <span className="flex items-center gap-1 text-[11px] font-mono shrink-0">
+                          <span>Open</span>
+                          <CornerDownLeft className="w-3 h-3" />
+                        </span>
+                      )}
+                    </button>
+                  );
+                })
+              )}
+            </div>
+
+            <div className="flex items-center justify-between px-5 py-3 border-t border-[var(--line)] bg-white text-[11px] text-[var(--fg-muted)] font-mono">
+              <div className="flex items-center gap-3">
+                <span>↑↓ Navigate</span>
+                <span>↵ Select</span>
+                <span>ESC Close</span>
+              </div>
+              <span>{profile.name}</span>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

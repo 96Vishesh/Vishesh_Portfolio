@@ -4,17 +4,15 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { MotionConfig } from 'motion/react';
 import { ToastProvider, useToast } from './components/Toast';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { AboutSection } from './components/AboutSection';
+import { RingCarousel } from './components/RingCarousel';
+import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { ProjectsSection } from './components/ProjectsSection';
-import { InteractiveArchitecture } from './components/InteractiveArchitecture';
-import { SkillsSection } from './components/SkillsSection';
-import { DocumentationSection } from './components/DocumentationSection';
-import { ResumeSection } from './components/ResumeSection';
-import { ContactSection } from './components/ContactSection';
-import { Footer } from './components/Footer';
+import { ExperienceSection } from './components/ExperienceSection';
+import { ContactSection, ContactOverlayModal } from './components/ContactSection';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { DocumentModal } from './components/DocumentModal';
 import { CommandPalette } from './components/CommandPalette';
@@ -30,36 +28,14 @@ import {
 
 function PortfolioApp() {
   const [profile, setProfile] = useState<ProfileData>(INITIAL_PROFILE);
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    try {
-      return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
-    } catch {
-      return 'dark';
-    }
-  });
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
   const [profileEditorOpen, setProfileEditorOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedDocument, setSelectedDocument] = useState<DocumentItem | null>(null);
   const [activeTechFilter, setActiveTechFilter] = useState<string | null>(null);
 
   const { showToast } = useToast();
-
-  // Sync theme to root class
-  useEffect(() => {
-    if (theme === 'light') {
-      document.documentElement.classList.add('light');
-      document.documentElement.classList.remove('dark');
-    } else {
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
-    }
-    try {
-      localStorage.setItem('theme', theme);
-    } catch {
-      // Storage unavailable (private mode etc.); theme just won't persist.
-    }
-  }, [theme]);
 
   // Deep linking hash listener
   useEffect(() => {
@@ -81,15 +57,6 @@ function PortfolioApp() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const handleToggleTheme = () => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme);
-    showToast({
-      type: 'info',
-      title: `${nextTheme === 'dark' ? 'Dark' : 'Light'} Mode Enabled`
-    });
-  };
-
   const handleSelectProjectSlug = (slug: string) => {
     const proj = PROJECTS_LIST.find((p) => p.slug === slug);
     if (proj) {
@@ -110,75 +77,53 @@ function PortfolioApp() {
     setActiveTechFilter(tech);
     showToast({
       type: 'info',
-      title: `Filtered Projects by: ${tech}`
+      title: `Filtered work by ${tech}`
     });
-    const projectsEl = document.getElementById('projects');
-    if (projectsEl) {
-      projectsEl.scrollIntoView({ behavior: 'smooth' });
+    const workEl = document.getElementById('work');
+    if (workEl) {
+      workEl.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
-  const handleClearTechFilter = () => {
-    setActiveTechFilter(null);
-  };
-
   return (
-    <div className="min-h-screen bg-[#0B0D10] text-[#F5F5F2] font-sans transition-colors duration-200">
-      {/* Background subtle technical grid */}
-      <div className="fixed inset-0 bg-tech-grid opacity-40 pointer-events-none" />
-
-      {/* Top Navbar */}
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)] relative">
       <Navbar
         profile={profile}
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
+        onOpenContact={() => setContactOpen(true)}
       />
 
-      {/* Main Content Sections */}
-      <main className="relative z-10">
+      <main>
         <Hero
           profile={profile}
-          onOpenResume={() => {
-            const el = document.getElementById('resume');
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
-          }}
-          onExploreProjects={() => {
-            const el = document.getElementById('projects');
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
-          }}
+          onOpenContact={() => setContactOpen(true)}
         />
 
-        <AboutSection profile={profile} />
+        <RingCarousel onSelectProject={handleSelectProjectSlug} />
 
-        <InteractiveArchitecture />
+        <CapabilitiesSection onFilterTech={handleFilterTech} />
 
         <ProjectsSection
           onSelectProject={handleSelectProjectSlug}
           activeTechFilter={activeTechFilter}
-          onClearTechFilter={handleClearTechFilter}
-          onSelectTech={handleFilterTech}
+          onClearTechFilter={() => setActiveTechFilter(null)}
         />
 
-        <SkillsSection onSelectSkillFilter={handleFilterTech} />
-
-        <DocumentationSection onSelectDocument={handleSelectDocumentSlug} />
-
-        <ResumeSection
-          profile={profile}
-          onOpenDocPreview={handleSelectDocumentSlug}
-        />
-
-        <ContactSection profile={profile} />
+        <ExperienceSection onFilterTech={handleFilterTech} />
       </main>
 
-      {/* Footer */}
-      <Footer
+      <ContactSection
         profile={profile}
+        onOpenContactModal={() => setContactOpen(true)}
         onOpenProfileEditor={() => setProfileEditorOpen(true)}
       />
 
-      {/* Modals & Overlays */}
+      <ContactOverlayModal
+        isOpen={contactOpen}
+        onClose={() => setContactOpen(false)}
+        profile={profile}
+      />
+
       <ProjectDetailModal
         project={selectedProject}
         onClose={() => {
@@ -209,8 +154,7 @@ function PortfolioApp() {
         onSelectDocument={handleSelectDocumentSlug}
         onSelectSkill={handleFilterTech}
         profile={profile}
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
+        onOpenContact={() => setContactOpen(true)}
         onOpenProfileEditor={() => setProfileEditorOpen(true)}
       />
 
@@ -218,7 +162,7 @@ function PortfolioApp() {
         isOpen={profileEditorOpen}
         onClose={() => setProfileEditorOpen(false)}
         profile={profile}
-        onSaveProfile={(updated) => setProfile(updated)}
+        onSaveProfile={setProfile}
       />
     </div>
   );
@@ -226,8 +170,10 @@ function PortfolioApp() {
 
 export default function App() {
   return (
-    <ToastProvider>
-      <PortfolioApp />
-    </ToastProvider>
+    <MotionConfig reducedMotion="user">
+      <ToastProvider>
+        <PortfolioApp />
+      </ToastProvider>
+    </MotionConfig>
   );
 }
