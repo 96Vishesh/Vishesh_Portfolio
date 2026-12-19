@@ -239,7 +239,7 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenContact }) => {
 
           {/* Mobile Quick Pills */}
           {isMobile && (
-            <div className="flex flex-wrap justify-center gap-2 pt-2">
+            <div className="grid grid-cols-2 gap-2.5 w-full max-w-[300px] pt-2">
               {DOCK_CARDS.map((card) => (
                 <a
                   key={card.id}
@@ -255,9 +255,10 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenContact }) => {
                         }
                       : undefined
                   }
-                  className="min-h-[44px] inline-flex items-center px-4 py-2 rounded-xl bg-[var(--surface-elevated)] text-[var(--fg)] border border-[var(--line-solid)] text-xs font-mono uppercase tracking-wider"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[var(--surface-elevated)] text-[var(--fg)] border border-[var(--line-solid)] text-xs font-mono uppercase tracking-wider"
                 >
-                  {card.label}
+                  <card.Icon className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                  <span>{card.label}</span>
                 </a>
               ))}
             </div>
@@ -275,18 +276,18 @@ export const Hero: React.FC<HeroProps> = ({ profile, onOpenContact }) => {
           </span>
         </h1>
 
-        <p className="max-w-[46ch] text-base sm:text-lg text-[var(--fg-muted)] leading-relaxed">
+        <p className="max-w-[46ch] text-base sm:text-lg text-[var(--fg-muted)] leading-relaxed px-2">
           Vishesh Srivastava — Software Developer at Relu Consultancy &amp; MCA candidate engineering Java backends, Flutter apps, and AI pipelines.
         </p>
       </div>
 
       {/* Bottom Corner Editorial Meta */}
-      <div className="hero-meta px-5 md:px-0">
-        <div className="label text-left">
+      <div className="hero-meta px-2 md:px-0">
+        <div className="label text-center md:text-left">
           <span className="block text-[var(--fg)] font-medium">Available for full-time roles</span>
-          <span>Hover portrait for quick links</span>
+          <span className="hidden md:inline">Hover portrait for quick links</span>
         </div>
-        <div className="label text-right hidden sm:block">
+        <div className="label text-center md:text-right hidden sm:block">
           <span className="block text-[var(--fg)] font-medium">Java · Python · Flutter</span>
           <span>9.05 BCA (Rank 1) · MCA Candidate</span>
         </div>

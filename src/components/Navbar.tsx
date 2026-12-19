@@ -221,19 +221,23 @@ export const Navbar: React.FC<NavbarProps> = ({
         )}
       </nav>
 
-      {/* Mobile Floating Bottom Action Pill */}
-      <div className="md:hidden">
+      {/* Mobile Floating Bottom Action Pill (appears after scrolling past hero) */}
+      <div
+        className={`md:hidden transition-opacity duration-300 ${
+          scrolled ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      >
         <button
           type="button"
           onClick={onOpenContact}
-          className="mobile-cta"
+          className="mobile-cta cursor-pointer"
         >
           <img
             src={profile.avatarUrl}
             alt={profile.shortName}
-            className="w-9 h-9 rounded-full object-cover shrink-0"
+            className="w-8 h-8 rounded-full object-cover shrink-0"
           />
-          <span className="text-sm font-medium text-[var(--bg)]">
+          <span className="text-sm font-medium text-[var(--bg)] whitespace-nowrap">
             Let&apos;s work together →
           </span>
         </button>

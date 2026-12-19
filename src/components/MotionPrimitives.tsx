@@ -17,11 +17,14 @@ export function useScatterText(disabled = false) {
   const rafRef = useRef<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
-  const isDisabled = disabled || Boolean(shouldReduceMotion);
+  const isDisabled =
+    disabled ||
+    Boolean(shouldReduceMotion) ||
+    (typeof window !== 'undefined' &&
+      (window.innerWidth <= 768 || window.matchMedia('(hover: none)').matches));
 
   useLayoutEffect(() => {
     if (isDisabled) return;
-    if (typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches) return;
 
     const el = ref.current;
     if (!el || charsRef.current.length > 0) return;
@@ -35,15 +38,27 @@ export function useScatterText(disabled = false) {
       if (!trimmed) return;
 
       const frag = document.createDocumentFragment();
-      for (const ch of trimmed) {
-        if (ch === '\n') continue;
-        const span = document.createElement('span');
-        span.className = 'scatter-char';
-        span.style.display = 'inline-block';
-        span.style.willChange = 'transform';
-        span.textContent = ch === ' ' ? '\u00A0' : ch;
-        frag.appendChild(span);
-        collected.push(span);
+      // Split by word so normal spaces allow line wrapping at word boundaries
+      const parts = trimmed.split(/( +)/);
+      for (const part of parts) {
+        if (!part) continue;
+        if (/^ +$/.test(part)) {
+          frag.appendChild(document.createTextNode(' '));
+          continue;
+        }
+        const wordSpan = document.createElement('span');
+        wordSpan.style.display = 'inline-block';
+        wordSpan.style.whiteSpace = 'nowrap';
+        for (const ch of part) {
+          const span = document.createElement('span');
+          span.className = 'scatter-char';
+          span.style.display = 'inline-block';
+          span.style.willChange = 'transform';
+          span.textContent = ch;
+          wordSpan.appendChild(span);
+          collected.push(span);
+        }
+        frag.appendChild(wordSpan);
       }
       node.parentNode?.replaceChild(frag, node);
     };

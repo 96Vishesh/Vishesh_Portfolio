@@ -226,10 +226,13 @@ h1, h2, h3, h4, h5, h6, .display-text {
   border: 1px solid var(--fg);
   border-radius: 100px;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.5rem 1.5rem 0.5rem 0.5rem;
+  gap: 0.65rem;
+  padding: 0.45rem 1.35rem 0.45rem 0.45rem;
+  white-space: nowrap;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
   text-decoration: none;
-  transition: opacity 0.4s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.35s, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   position: fixed;
   bottom: 1.25rem;
@@ -240,6 +243,7 @@ h1, h2, h3, h4, h5, h6, .display-text {
 
 /* Hero Section & Motion */
 .hero-section {
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   min-height: 100svh;
@@ -251,12 +255,11 @@ h1, h2, h3, h4, h5, h6, .display-text {
 .hero-title {
   text-align: center;
   z-index: 2;
-  font-size: clamp(2.75rem, 10.5vw, 9.8rem);
+  font-size: clamp(2.85rem, 10.5vw, 9.8rem);
   font-family: var(--font-display);
   letter-spacing: -0.03em;
   font-weight: 400;
-  line-height: 0.90;
-  overflow-wrap: break-word;
+  line-height: 0.92;
 }
 .hero-line-left {
   animation: heroFromLeft 1s var(--ease-out-expo) 0.08s both;
@@ -849,13 +852,13 @@ h1, h2, h3, h4, h5, h6, .display-text {
   }
   .hero-section {
     min-height: auto;
-    padding: 5.5rem 0 2.5rem;
+    padding: 5.5rem 0 3rem;
   }
   .hero-meta {
     position: static;
     transform: none;
-    width: 100%;
-    margin-top: 2rem;
+    width: 90%;
+    margin: 2rem auto 0;
     flex-direction: column;
     align-items: center;
     text-align: center;
